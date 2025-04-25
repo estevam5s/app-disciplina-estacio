@@ -1,0 +1,635 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+
+% Definição de cores
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.95}
+
+% Configuração do ambiente de código
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\title{\textbf{VagasTI: Aplicativo de Vagas em Tecnologia da Informação}}
+\author{Documentação Técnica}
+\date{\today}
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{center}
+        \vspace*{1cm}
+        
+        \textbf{\Huge VagasTI}
+        
+        \vspace{0.5cm}
+        \textbf{\Large Aplicativo de Vagas em Tecnologia da Informação}
+            
+        \vspace{1cm}
+        
+        \includegraphics[width=0.6\textwidth]{assets/adaptive-icon.png}
+        
+        \vfill
+        
+        \textbf{\Large Documentação Técnica}
+        
+        \vspace{0.8cm}
+        
+        \Large \today
+        
+    \end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introdução}
+
+O VagasTI é um aplicativo móvel desenvolvido em React Native para conectar profissionais de tecnologia da informação a oportunidades de emprego. O aplicativo oferece uma plataforma completa onde os usuários podem explorar vagas de diferentes níveis de experiência (de estágio a sênior), gerenciar candidaturas, construir uma rede profissional e manter seu perfil atualizado com suas competências e experiências.
+
+\subsection{Propósito}
+
+O principal objetivo do VagasTI é facilitar a busca por oportunidades no mercado de tecnologia, oferecendo uma interface intuitiva e recursos avançados que vão além de simples listagens de vagas. O aplicativo visa criar um ecossistema completo para profissionais de TI, permitindo:
+
+\begin{itemize}
+    \item Encontrar vagas relevantes com base em filtros personalizados
+    \item Gerenciar candidaturas e acompanhar seus status
+    \item Construir uma rede profissional com outros especialistas da área
+    \item Integrar com plataformas como LinkedIn e GitHub
+    \item Receber notificações sobre novas oportunidades e atualizações de candidaturas
+    \item Manter um perfil profissional completo e atualizado
+\end{itemize}
+
+\subsection{Público-alvo}
+
+O aplicativo é destinado a profissionais de TI em todos os níveis de carreira:
+
+\begin{itemize}
+    \item Estudantes e estagiários em busca de primeiras oportunidades
+    \item Profissionais júnior buscando crescimento na carreira
+    \item Especialistas pleno procurando novos desafios
+    \item Profissionais sênior à procura de posições estratégicas
+    \item Recrutadores que desejam encontrar talentos da área de tecnologia
+\end{itemize}
+
+\section{Visão Geral do Projeto}
+
+\subsection{Tecnologias Utilizadas}
+
+O aplicativo foi desenvolvido utilizando as seguintes tecnologias:
+
+\begin{itemize}
+    \item \textbf{React Native:} Framework para desenvolvimento de aplicativos móveis multiplataforma
+    \item \textbf{Expo:} Plataforma para facilitar o desenvolvimento React Native
+    \item \textbf{TypeScript:} Superset do JavaScript que adiciona tipagem estática
+    \item \textbf{React Navigation:} Biblioteca para gerenciamento de navegação entre telas
+    \item \textbf{AsyncStorage:} Para armazenamento local de dados
+    \item \textbf{React Native Vector Icons:} Conjunto de ícones para aplicativos móveis
+\end{itemize}
+
+\subsection{Estrutura do Projeto}
+
+A estrutura de pastas do projeto segue uma organização modular, facilitando a manutenção e escalabilidade:
+
+\begin{lstlisting}[language=bash, caption=Estrutura de pastas do projeto]
+.
+|-- README.md               # Documentação principal do projeto
+|-- app                     # Código-fonte principal da aplicação
+|   |-- index.tsx           # Ponto de entrada da aplicação
+|   |-- screens/            # Telas do aplicativo
+|   |-- components/         # Componentes reutilizáveis
+|   |-- data/               # Dados simulados e modelos
+|-- app.json                # Configurações do aplicativo Expo
+|-- assets                  # Recursos estáticos (imagens, fontes)
+|-- components              # Componentes globais compartilhados
+|-- constants               # Constantes da aplicação (cores, dimensões)
+|-- hooks                   # Custom hooks React
+|-- node_modules            # Dependências do projeto
+|-- package.json            # Configuração do projeto e dependências
+|-- package-lock.json       # Lock file das versões das dependências
+|-- scripts                 # Scripts utilitários
+|-- tsconfig.json           # Configuração do TypeScript
+\end{lstlisting}
+
+\section{Instalação e Configuração}
+
+\subsection{Pré-requisitos}
+
+Para executar e desenvolver o aplicativo, é necessário ter instalado:
+
+\begin{itemize}
+    \item Node.js (versão 14 ou superior)
+    \item npm (gerenciador de pacotes do Node.js) ou Yarn
+    \item Expo CLI
+    \item Um emulador Android/iOS ou dispositivo físico
+\end{itemize}
+
+\subsection{Como Iniciar o Projeto}
+
+Para iniciar o desenvolvimento do projeto, siga os passos abaixo:
+
+\begin{lstlisting}[language=bash, caption=Comandos para iniciar o projeto]
+# Clonar o repositório
+git clone [URL_DO_REPOSITORIO]
+
+# Navegar para a pasta do projeto
+cd VagasTI
+
+# Instalar as dependências
+npm install
+# ou
+yarn install
+
+# Iniciar o servidor de desenvolvimento
+npx expo start
+\end{lstlisting}
+
+Após iniciar o servidor de desenvolvimento, você pode:
+\begin{itemize}
+    \item Pressionar \textbf{a} para abrir no emulador Android
+    \item Pressionar \textbf{i} para abrir no emulador iOS
+    \item Escanear o QR code com o aplicativo Expo Go no seu dispositivo
+\end{itemize}
+
+\section{Arquitetura do Aplicativo}
+
+\subsection{Estrutura de Navegação}
+
+O aplicativo utiliza um sistema de navegação baseado em abas (TabBar) para as principais seções e navegação em pilha (Stack Navigator) para fluxos específicos. As principais abas são:
+
+\begin{itemize}
+    \item \textbf{Vagas:} Listagem e detalhes de vagas disponíveis
+    \item \textbf{Rede:} Gerenciamento de conexões profissionais
+    \item \textbf{Notificações:} Atualizações sobre candidaturas e outras atividades
+    \item \textbf{Perfil:} Informações do usuário e configurações da conta
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[node distance=2cm]
+        \node (app) [rectangle, draw, rounded corners, minimum width=2cm, minimum height=1cm] {App Principal};
+        
+        \node (home) [rectangle, draw, rounded corners, minimum width=2cm, minimum height=1cm, below left=of app, xshift=-2cm] {Vagas};
+        \node (network) [rectangle, draw, rounded corners, minimum width=2cm, minimum height=1cm, below=of app] {Rede};
+        \node (notif) [rectangle, draw, rounded corners, minimum width=2cm, minimum height=1cm, below right=of app] {Notificações};
+        \node (profile) [rectangle, draw, rounded corners, minimum width=2cm, minimum height=1cm, below right=of app, xshift=2cm] {Perfil};
+        
+        \node (details) [rectangle, draw, rounded corners, minimum width=2cm, minimum height=1cm, below=of home] {Detalhes Vaga};
+        
+        \draw[->] (app) -- (home);
+        \draw[->] (app) -- (network);
+        \draw[->] (app) -- (notif);
+        \draw[->] (app) -- (profile);
+        \draw[->] (home) -- (details);
+    \end{tikzpicture}
+    \caption{Estrutura de navegação do aplicativo}
+\end{figure}
+
+\subsection{Gerenciamento de Estado}
+
+O estado da aplicação é gerenciado principalmente através do React State e Context API. Os principais estados incluem:
+
+\begin{itemize}
+    \item Lista de vagas disponíveis
+    \item Filtros aplicados à lista de vagas
+    \item Perfil do usuário e suas preferências
+    \item Lista de conexões profissionais
+    \item Notificações e seus status
+    \item Preferência de tema (claro/escuro)
+\end{itemize}
+
+\subsection{Componentes Principais}
+
+O aplicativo é construído a partir de diversos componentes reutilizáveis, incluindo:
+
+\begin{itemize}
+    \item \textbf{JobCard:} Exibe informações resumidas de uma vaga
+    \item \textbf{TabBar:} Navegação principal entre as seções do aplicativo
+    \item \textbf{ConnectionCard:} Exibe informações de uma conexão profissional
+    \item \textbf{NotificationItem:} Exibe uma notificação individual
+    \item \textbf{ProfileSection:} Seções do perfil do usuário (experiência, educação, etc.)
+\end{itemize}
+
+\section{Funcionalidades Principais}
+
+\subsection{Exploração de Vagas}
+
+A tela inicial apresenta uma lista de vagas disponíveis com recursos avançados:
+
+\begin{itemize}
+    \item \textbf{Pesquisa textual:} Permite buscar vagas por título, empresa ou descrição
+    \item \textbf{Filtros por nível:} Estágio, Júnior, Pleno e Sênior
+    \item \textbf{Indicação visual:} Cores diferentes para cada nível de experiência
+    \item \textbf{Marcação de favoritos:} Possibilidade de salvar vagas interessantes
+    \item \textbf{Informações contextuais:} Data de publicação e número de candidatos
+\end{itemize}
+
+\begin{lstlisting}[language=javascript, caption=Exemplo de componente de filtro]
+const FilterBar = ({ filters, selectedFilter, onFilterSelect, theme }) => {
+  return (
+    <View style={styles.filterContainer}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+        {filters.map(filter => (
+          <TouchableOpacity
+            key={filter}
+            style={[
+              styles.filterButton,
+              { backgroundColor: theme.filter },
+              selectedFilter === filter ? 
+                { backgroundColor: theme.filterActive } : null
+            ]}
+            onPress={() => onFilterSelect(filter)}
+          >
+            <Text 
+              style={[
+                styles.filterText,
+                { color: theme.textDetail },
+                selectedFilter === filter ? styles.activeFilterText : null
+              ]}
+            >
+              {filter}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
+    </View>
+  );
+};
+\end{lstlisting}
+
+\subsection{Detalhamento de Vagas}
+
+A tela de detalhes apresenta informações completas sobre uma vaga:
+
+\begin{itemize}
+    \item \textbf{Descrição detalhada:} Informações completas sobre a oportunidade
+    \item \textbf{Responsabilidades:} Lista de atividades a serem desempenhadas
+    \item \textbf{Requisitos:} Competências e experiências necessárias
+    \item \textbf{Benefícios:} Vantagens oferecidas pela empresa
+    \item \textbf{Opções de ação:} Candidatar-se e compartilhar a vaga
+\end{itemize}
+
+\subsection{Rede de Contatos}
+
+A funcionalidade de rede permite gerenciar conexões profissionais:
+
+\begin{itemize}
+    \item \textbf{Lista de conexões:} Visualização de profissionais conectados
+    \item \textbf{Estatísticas:} Número de conexões, conexões pendentes e novas
+    \item \textbf{Busca:} Filtro por nome, título ou empresa
+    \item \textbf{Conexões em comum:} Visualização de conexões compartilhadas
+    \item \textbf{Comunicação:} Envio de mensagens para conexões
+\end{itemize}
+
+\subsection{Sistema de Notificações}
+
+O sistema de notificações mantém o usuário informado sobre atividades relevantes:
+
+\begin{itemize}
+    \item \textbf{Novas vagas:} Alertas sobre oportunidades compatíveis com o perfil
+    \item \textbf{Candidaturas:} Atualizações sobre processos seletivos
+    \item \textbf{Conexões:} Notificações sobre novas conexões e solicitações
+    \item \textbf{Indicadores visuais:} Destaque para notificações não lidas
+    \item \textbf{Gerenciamento:} Opção para marcar notificações como lidas
+\end{itemize}
+
+\subsection{Perfil do Usuário}
+
+O perfil do usuário contém informações profissionais detalhadas:
+
+\begin{itemize}
+    \item \textbf{Dados pessoais:} Nome, foto, contato e título profissional
+    \item \textbf{Estatísticas:} Conexões, vagas salvas e candidaturas enviadas
+    \item \textbf{Competências:} Lista de habilidades técnicas e soft skills
+    \item \textbf{Experiência profissional:} Histórico de empresas e cargos
+    \item \textbf{Formação acadêmica:} Histórico educacional
+\end{itemize}
+
+\begin{lstlisting}[language=javascript, caption=Exemplo de componente de perfil]
+const ProfileStats = ({ user, theme }) => {
+  return (
+    <View style={styles.profileStatsRow}>
+      <View style={styles.profileStat}>
+        <Text style={[styles.profileStatNumber, 
+                      { color: theme.primary }]}>
+          {user.connections}
+        </Text>
+        <Text style={[styles.profileStatLabel, 
+                      { color: theme.textSecondary }]}>
+          Conexões
+        </Text>
+      </View>
+      
+      <View style={styles.profileStat}>
+        <Text style={[styles.profileStatNumber, 
+                      { color: theme.primary }]}>
+          {user.savedJobs.length}
+        </Text>
+        <Text style={[styles.profileStatLabel, 
+                      { color: theme.textSecondary }]}>
+          Vagas salvas
+        </Text>
+      </View>
+      
+      <View style={styles.profileStat}>
+        <Text style={[styles.profileStatNumber, 
+                      { color: theme.primary }]}>
+          {user.appliedJobs.length}
+        </Text>
+        <Text style={[styles.profileStatLabel, 
+                      { color: theme.textSecondary }]}>
+          Candidaturas
+        </Text>
+      </View>
+    </View>
+  );
+};
+\end{lstlisting}
+
+\section{Recursos Avançados}
+
+\subsection{Temas Claro e Escuro}
+
+O aplicativo oferece suporte a temas claro e escuro, que podem ser:
+
+\begin{itemize}
+    \item Determinados automaticamente conforme as preferências do sistema
+    \item Alternados manualmente pelo usuário
+    \item Adaptados para todos os elementos da interface
+\end{itemize}
+
+\begin{lstlisting}[language=javascript, caption=Configuração de temas]
+// Tema de cores
+const getTheme = (isDark) => {
+  return {
+    background: isDark ? '#121212' : '#f5f5f5',
+    card: isDark ? '#1E1E1E' : '#FFFFFF',
+    text: isDark ? '#E1E1E1' : '#333333',
+    textSecondary: isDark ? '#AAAAAA' : '#666666',
+    textDetail: isDark ? '#BBBBBB' : '#555555',
+    primary: isDark ? '#64B5F6' : '#2196F3',
+    // ... outras propriedades de cores
+  };
+};
+\end{lstlisting}
+
+\subsection{Integração com Plataformas}
+
+O aplicativo oferece integração com plataformas profissionais:
+
+\begin{itemize}
+    \item \textbf{LinkedIn:} Importação de perfil e sincronização de conexões
+    \item \textbf{GitHub:} Exibição de repositórios e contribuições
+    \item \textbf{Compartilhamento:} Possibilidade de compartilhar vagas em redes sociais
+\end{itemize}
+
+\subsection{Recursos de Personalização}
+
+O usuário pode personalizar sua experiência através de:
+
+\begin{itemize}
+    \item \textbf{Configurações de notificação:} Controle sobre quais alertas receber
+    \item \textbf{Preferências de temas:} Escolha entre modo claro e escuro
+    \item \textbf{Filtros favoritos:} Configuração de filtros de busca preferidos
+\end{itemize}
+
+\section{Principais Arquivos e Componentes}
+
+\subsection{app/index.tsx}
+
+Este é o ponto de entrada principal do aplicativo, responsável por:
+
+\begin{itemize}
+    \item Configurar a navegação principal
+    \item Gerenciar o estado global da aplicação
+    \item Renderizar a barra de navegação inferior
+    \item Implementar a lógica de temas
+\end{itemize}
+
+\subsection{app/screens/HomeScreen.tsx}
+
+Tela principal que exibe a lista de vagas disponíveis:
+
+\begin{itemize}
+    \item Implementa a barra de pesquisa
+    \item Gerencia os filtros por nível
+    \item Renderiza os cartões de vagas
+    \item Lida com a navegação para a tela de detalhes
+\end{itemize}
+
+\subsection{app/screens/JobDetailScreen.tsx}
+
+Tela que exibe os detalhes completos de uma vaga:
+
+\begin{itemize}
+    \item Mostra todas as informações da vaga
+    \item Permite ações como candidatura e favoritar
+    \item Implementa compartilhamento da vaga
+    \item Gerencia o estado de candidatura
+\end{itemize}
+
+\subsection{app/screens/NetworkScreen.tsx}
+
+Tela que exibe a rede de contatos profissionais:
+
+\begin{itemize}
+    \item Lista conexões do usuário
+    \item Permite busca e filtro de conexões
+    \item Mostra estatísticas da rede
+    \item Implementa funcionalidades de mensagem
+\end{itemize}
+
+\subsection{app/screens/NotificationsScreen.tsx}
+
+Tela que exibe as notificações do usuário:
+
+\begin{itemize}
+    \item Lista notificações recebidas
+    \item Diferencia notificações lidas e não lidas
+    \item Permite marcar como lidas
+    \item Categoriza por tipo de notificação
+\end{itemize}
+
+\subsection{app/screens/ProfileScreen.tsx}
+
+Tela que exibe e permite editar o perfil do usuário:
+
+\begin{itemize}
+    \item Mostra informações pessoais e profissionais
+    \item Gerencia experiências e formação
+    \item Implementa edição de perfil
+    \item Controla integrações com plataformas
+\end{itemize}
+
+\subsection{app/components/JobCard.tsx}
+
+Componente reutilizável que exibe informações resumidas de uma vaga:
+
+\begin{itemize}
+    \item Apresenta título, empresa e localização
+    \item Exibe nível da vaga com indicação visual
+    \item Mostra salário e descrição resumida
+    \item Implementa ação de favoritar
+\end{itemize}
+
+\subsection{app/components/TabBar.tsx}
+
+Componente de navegação principal entre as seções do aplicativo:
+
+\begin{itemize}
+    \item Exibe ícones para cada seção
+    \item Destaca a aba atual
+    \item Mostra indicadores de notificações
+    \item Adapta-se ao tema selecionado
+\end{itemize}
+
+\section{Fluxos de Usuário}
+
+\subsection{Busca de Vagas}
+
+\begin{enumerate}[label=\arabic*.]
+    \item Usuário acessa a tela inicial (aba Vagas)
+    \item Utiliza a barra de pesquisa ou filtros para refinar resultados
+    \item Visualiza os cartões de vagas correspondentes
+    \item Toca em uma vaga para ver detalhes
+    \item Pode favoritar a vaga ou candidatar-se
+\end{enumerate}
+
+\subsection{Gerenciamento de Rede}
+
+\begin{enumerate}[label=\arabic*.]
+    \item Usuário acessa a aba Rede
+    \item Visualiza suas conexões atuais
+    \item Busca conexões específicas
+    \item Pode enviar mensagens para conexões
+    \item Visualiza conexões em comum
+\end{enumerate}
+
+\subsection{Verificação de Notificações}
+
+\begin{enumerate}[label=\arabic*.]
+    \item Usuário acessa a aba Notificações
+    \item Visualiza notificações não lidas destacadas
+    \item Toca em uma notificação para marcá-la como lida
+    \item Acessa detalhes relacionados (vaga, candidatura, etc.)
+\end{enumerate}
+
+\subsection{Atualização de Perfil}
+
+\begin{enumerate}[label=\arabic*.]
+    \item Usuário acessa a aba Perfil
+    \item Toca em "Editar perfil"
+    \item Atualiza informações pessoais e profissionais
+    \item Salva as alterações
+    \item Pode conectar com plataformas externas
+\end{enumerate}
+
+\section{Estilização e Design}
+
+\subsection{Sistema de Cores}
+
+O aplicativo utiliza um sistema de cores que se adapta ao tema selecionado:
+
+\begin{itemize}
+    \item \textbf{Cores primárias:} Azul (#2196F3) para tema claro, azul mais claro (#64B5F6) para tema escuro
+    \item \textbf{Cores de nível:} Verde para Estágio, Azul para Júnior, Laranja para Pleno, Vermelho para Sênior
+    \item \textbf{Cores de fundo:} Branco/cinza claro para tema claro, tons de cinza escuro para tema escuro
+    \item \textbf{Cores de texto:} Diferentes tons para títulos, subtítulos e detalhes
+\end{itemize}
+
+\subsection{Componentes Visuais}
+
+O design do aplicativo inclui diversos componentes visuais:
+
+\begin{itemize}
+    \item \textbf{Cartões:} Para exibir vagas, conexões e seções do perfil
+    \item \textbf{Badges:} Para indicar níveis, status e contadores
+    \item \textbf{Tags:} Para exibir habilidades e categorias
+    \item \textbf{Botões:} Para ações primárias e secundárias
+    \item \textbf{Indicadores:} Para notificações não lidas e estados ativos
+\end{itemize}
+
+\section{Considerações de Desempenho}
+
+\subsection{Renderização Eficiente}
+
+O aplicativo implementa técnicas para garantir boa performance:
+
+\begin{itemize}
+    \item \textbf{Virtualização de listas:} Uso de FlatList para renderizar apenas itens visíveis
+    \item \textbf{Memoização:} Uso de React.memo para evitar re-renderizações desnecessárias
+    \item \textbf{Carregamento sob demanda:} Dados são carregados quando necessário
+\end{itemize}
+
+\subsection{Otimização de Imagens}
+
+As imagens são otimizadas para reduzir o consumo de dados e melhorar o carregamento:
+
+\begin{itemize}
+    \item Uso de formatos eficientes
+    \item Dimensionamento apropriado para cada contexto
+    \item Carregamento progressivo quando necessário
+\end{itemize}
+
+\section{Próximos Passos e Melhorias Futuras}
+
+\subsection{Recursos Planejados}
+
+Para versões futuras do aplicativo, estão planejados os seguintes recursos:
+
+\begin{itemize}
+    \item \textbf{Modo offline:} Acesso a dados básicos sem conexão com a internet
+    \item \textbf{Sistema de chat:} Comunicação direta com recrutadores
+    \item \textbf{Recomendações inteligentes:} Sugestões de vagas baseadas no perfil
+    \item \textbf{Calendário de entrevistas:} Gerenciamento de processos seletivos
+    \item \textbf{Análise de carreira:} Estatísticas e insights sobre o mercado
+\end{itemize}
+
+\subsection{Melhorias Técnicas}
+
+Algumas melhorias técnicas previstas incluem:
+
+\begin{itemize}
+    \item Migração para arquitetura Redux para gerenciamento de estado
+    \item Implementação de testes automatizados
+    \item Otimização para tablets e dispositivos maiores
+    \item Melhoria na acessibilidade para usuários com necessidades especiais
+\end{itemize}
+
+\section{Conclusão}
+
+O VagasTI representa uma solução completa para profissionais de tecnologia em busca de oportunidades de carreira. Combinando funcionalidades de busca de emprego com recursos de rede social profissional, o aplicativo oferece uma experiência integrada que facilita a conexão entre talentos e empresas.
+
+A arquitetura modular, o design responsivo e os recursos avançados fazem do VagasTI uma ferramenta competitiva no mercado de aplicativos de recrutamento, com potencial para expansão e adição de novas funcionalidades conforme o feedback dos usuários.
+
+Através da combinação de boas práticas de desenvolvimento React Native, experiência de usuário cuidadosamente projetada e recursos inovadores, o aplicativo atende às necessidades do dinâmico mercado de tecnologia, ajudando profissionais em todas as etapas de suas carreiras.
+
+\end{document}
