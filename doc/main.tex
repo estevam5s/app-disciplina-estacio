@@ -1,0 +1,2781 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{pdflscape}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bookmark}
+
+\geometry{a4paper, margin=2cm}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{primary}{RGB}{33, 150, 243}
+\definecolor{primarydark}{RGB}{25, 118, 210}
+\definecolor{secundary}{RGB}{255, 152, 0}
+\definecolor{accent}{RGB}{76, 175, 80}
+\definecolor{error}{RGB}{244, 67, 54}
+\definecolor{heading}{RGB}{25, 118, 210}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codepurple},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codegreen},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=t,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\includegraphics[height=1cm]{assets/images/logo.png}}
+\lhead{\leftmark}
+\rfoot{Página \thepage}
+\lfoot{VagasTI v1.0.0}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    filecolor=primary,
+    urlcolor=primary,
+    citecolor=primary
+}
+
+\titleformat{\chapter}[display]
+{\normalfont\huge\bfseries\color{heading}}
+{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+
+\titleformat{\section}
+{\normalfont\Large\bfseries\color{heading}}
+{\thesection}{1em}{}
+
+\titleformat{\subsection}
+{\normalfont\large\bfseries\color{heading}}
+{\thesubsection}{1em}{}
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{center}
+        \vspace*{2cm}
+        
+        \begin{tikzpicture}
+            \fill[primary] (0,0) rectangle (10,2);
+            \node[white, font=\fontsize{50}{60}\selectfont\bfseries] at (5,1) {VagasTI};
+        \end{tikzpicture}
+        
+        \vspace{0.5cm}
+        {\LARGE\textbf{Conectando Talentos e Oportunidades}\\}
+        \vspace{1.5cm}
+        {\Large\textbf{Documentação Técnica e Comercial}\\}
+        \vspace{1cm}
+        \includegraphics[width=0.6\textwidth]{assets/images/app-showcase.png}
+        \vspace{2cm}
+        
+        {\large \textbf{Desenvolvido por}\\}
+        \vspace{0.3cm}
+        {\large TechDevs Brasil\\}
+        \vspace{0.3cm}
+        {\large contato@techdevs.com.br\\}
+        \vspace{0.3cm}
+        {\large www.techdevs.com.br\\}
+        
+        \vfill
+        {\large \textbf{Versão 1.0.0}\\}
+        {\large \today\\}
+    \end{center}
+\end{titlepage}
+
+\chapter*{Declaração de Confidencialidade}
+\addcontentsline{toc}{chapter}{Declaração de Confidencialidade}
+
+Este documento contém informações confidenciais e proprietárias da TechDevs Brasil. As informações contidas neste documento são fornecidas exclusivamente para uso interno e para avaliação do projeto VagasTI. Qualquer divulgação, distribuição ou cópia deste documento sem autorização expressa é estritamente proibida.
+
+\vspace{1cm}
+
+\begin{center}
+\textcopyright{} 2025 TechDevs Brasil. Todos os direitos reservados.
+\end{center}
+
+\chapter*{Histórico de Revisões}
+\addcontentsline{toc}{chapter}{Histórico de Revisões}
+
+\begin{tabularx}{\textwidth}{|c|c|X|c|}
+\hline
+\textbf{Versão} & \textbf{Data} & \textbf{Descrição} & \textbf{Autor} \\
+\hline
+0.1.0 & 01/01/2025 & Versão inicial do documento & A. Silva \\
+\hline
+0.2.0 & 10/02/2025 & Adição de especificações técnicas & P. Santos \\
+\hline
+0.5.0 & 15/03/2025 & Revisão da arquitetura e diagrama de componentes & M. Costa \\
+\hline
+0.8.0 & 02/04/2025 & Inclusão de instruções de instalação e configuração & J. Oliveira \\
+\hline
+1.0.0 & 25/04/2025 & Versão final aprovada para lançamento & Equipe VagasTI \\
+\hline
+\end{tabularx}
+
+\tableofcontents
+
+\chapter{Visão Geral do Projeto}
+
+\section{Introdução}
+VagasTI é uma aplicação móvel inovadora, desenvolvida para conectar profissionais de tecnologia da informação com oportunidades de emprego em todo o Brasil. Utilizando tecnologias modernas como React Native e TypeScript, o VagasTI oferece uma plataforma intuitiva e eficiente que atende às necessidades específicas do mercado de TI, tanto para candidatos quanto para recrutadores.
+
+\subsection{Propósito}
+O propósito do VagasTI é criar um ecossistema dedicado exclusivamente ao mercado de trabalho de tecnologia, onde:
+\begin{itemize}
+    \item Profissionais de TI podem encontrar vagas alinhadas com suas habilidades e objetivos de carreira
+    \item Empresas podem publicar oportunidades e encontrar talentos qualificados
+    \item Conexões profissionais podem ser estabelecidas e mantidas
+    \item Candidatos podem acompanhar o status de suas candidaturas em tempo real
+    \item O processo de recrutamento torna-se mais transparente e eficiente
+\end{itemize}
+
+\subsection{Visão}
+Nossa visão é tornar o VagasTI a principal plataforma de recrutamento e networking para profissionais de tecnologia no Brasil, revolucionando a forma como empresas e candidatos se conectam no mercado de TI.
+
+\subsection{Missão}
+Facilitar a conexão entre talentos de TI e empresas inovadoras através de uma plataforma móvel intuitiva, segura e eficiente, contribuindo para o desenvolvimento do ecossistema tecnológico brasileiro.
+
+\subsection{Público-Alvo}
+O VagasTI é direcionado a dois perfis de usuários principais:
+
+\subsubsection{Candidatos}
+\begin{itemize}
+    \item Desenvolvedores (Front-end, Back-end, Full-stack, Mobile)
+    \item Engenheiros de Software e DevOps
+    \item Profissionais de UX/UI Design
+    \item Analistas de Dados e Cientistas de Dados
+    \item Especialistas em Segurança da Informação
+    \item Gerentes de Projeto e Produto em TI
+    \item Estudantes e recém-formados em áreas de TI
+    \item Profissionais em transição de carreira para TI
+\end{itemize}
+
+\subsubsection{Empresas e Recrutadores}
+\begin{itemize}
+    \item Startups e empresas de tecnologia
+    \item Departamentos de TI de empresas tradicionais
+    \item Agências de recrutamento especializadas em TI
+    \item Consultorias de tecnologia
+    \item Empresas de desenvolvimento de software
+\end{itemize}
+
+\section{Análise de Mercado}
+
+\subsection{Panorama do Mercado de TI no Brasil}
+O mercado de tecnologia da informação no Brasil está em constante crescimento, com uma demanda crescente por profissionais qualificados. Segundo dados da Associação Brasileira das Empresas de Tecnologia da Informação e Comunicação (Brasscom), o setor de TI no Brasil cresceu X\% em 2024, com uma projeção de crescimento de Y\% para 2025.
+
+O déficit de profissionais qualificados é uma realidade no mercado brasileiro, com uma estimativa de Z mil vagas não preenchidas no setor em 2024. Este cenário evidencia a necessidade de soluções eficientes para conectar talentos às oportunidades existentes.
+
+\subsection{Análise Competitiva}
+O VagasTI se insere em um mercado competitivo, com diversos players estabelecidos, mas oferece diferenciais significativos:
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|X|X|X|X|}
+\hline
+\textbf{Critério} & \textbf{VagasTI} & \textbf{Concorrente A} & \textbf{Concorrente B} \\
+\hline
+Foco exclusivo em TI & Sim & Não & Parcial \\
+\hline
+App mobile nativo & Sim & Apenas web & Web + app limitado \\
+\hline
+Integração com GitHub/GitLab & Sim & Não & Não \\
+\hline
+Ferramentas de avaliação técnica & Sim & Sim & Não \\
+\hline
+Funcionalidades de rede social & Sim & Limitadas & Sim \\
+\hline
+Suporte a remoto/híbrido & Avançado & Básico & Intermediário \\
+\hline
+Recursos de IA para matching & Sim & Não & Limitado \\
+\hline
+\end{tabularx}
+\caption{Análise competitiva do VagasTI}
+\end{table}
+
+\subsection{Oportunidades e Desafios}
+
+\subsubsection{Oportunidades}
+\begin{itemize}
+    \item Crescimento acelerado do mercado de TI no Brasil
+    \item Aumento do trabalho remoto e contratações internacionais
+    \item Demanda por plataformas especializadas no setor de tecnologia
+    \item Busca por eficiência no processo de recrutamento
+    \item Interesse crescente em comunidades profissionais de tecnologia
+\end{itemize}
+
+\subsubsection{Desafios}
+\begin{itemize}
+    \item Alta competitividade no setor de recrutamento online
+    \item Necessidade de massa crítica de usuários para gerar valor
+    \item Exigência de atualização constante das tecnologias e tendências
+    \item Segurança e proteção de dados dos usuários
+    \item Adaptação às particularidades regionais do mercado brasileiro
+\end{itemize}
+
+\section{Diferencial Competitivo}
+O VagasTI se destaca no mercado por oferecer uma proposta de valor única e focada no ecossistema de tecnologia:
+
+\subsection{Especificidade para o Mercado de TI}
+\begin{itemize}
+    \item Taxonomia especializada para tecnologias, frameworks e ferramentas
+    \item Filtros avançados específicos para projetos e stacks tecnológicas
+    \item Campos personalizados para experiências com tecnologias específicas
+\end{itemize}
+
+\subsection{Integração com Plataformas de Desenvolvimento}
+\begin{itemize}
+    \item Conexão direta com repositórios GitHub e GitLab
+    \item Visualização de contribuições em projetos open source
+    \item Exibição de portfólio técnico baseado em código real
+\end{itemize}
+
+\subsection{Sistema de Avaliação de Competências}
+\begin{itemize}
+    \item Desafios técnicos integrados à plataforma
+    \item Badges de reconhecimento por habilidades validadas
+    \item Recomendações técnicas entre membros da comunidade
+\end{itemize}
+
+\subsection{Adaptação ao Novo Mercado de Trabalho}
+\begin{itemize}
+    \item Funcionalidades específicas para vagas remotas e internacionais
+    \item Suporte a múltiplos fusos horários
+    \item Ferramentas para gestão de entrevistas e testes online
+\end{itemize}
+
+\chapter{Especificações Técnicas}
+
+\section{Tecnologias Utilizadas}
+
+\subsection{Frontend}
+\begin{itemize}
+    \item \textbf{React Native:} Framework principal para desenvolvimento multiplataforma
+    \item \textbf{TypeScript:} Superset de JavaScript para tipagem estática
+    \item \textbf{Expo:} Plataforma para simplificação do desenvolvimento com React Native
+    \item \textbf{React Navigation:} Gerenciamento de navegação entre telas
+    \item \textbf{Async Storage:} Armazenamento local persistente
+    \item \textbf{Styled Components:} Estilização de componentes com CSS-in-JS
+    \item \textbf{Lottie:} Animações de alta qualidade
+    \item \textbf{React Native Testing Library:} Testes de componentes
+\end{itemize}
+
+\subsubsection{React Native}
+React Native é um framework de desenvolvimento mobile criado pelo Facebook (agora Meta) que permite o desenvolvimento de aplicativos nativos para iOS e Android utilizando JavaScript e React. Diferente de abordagens híbridas tradicionais, o React Native traduz os componentes para elementos nativos da plataforma, garantindo performance superior e experiência de usuário consistente.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{assets/images/react-native-architecture.png}
+    \caption{Arquitetura simplificada do React Native}
+\end{figure}
+
+Principais vantagens do React Native para o VagasTI:
+\begin{itemize}
+    \item Desenvolvimento multiplataforma com base de código única
+    \item Performance próxima de aplicações nativas
+    \item Grande comunidade e ecossistema de bibliotecas
+    \item Ciclo de desenvolvimento rápido com Hot Reloading
+    \item Familiaridade com o ecossistema React
+    \item Suporte ao TypeScript para tipagem estática
+\end{itemize}
+
+\subsubsection{TypeScript}
+TypeScript adiciona tipagem estática opcional ao JavaScript, permitindo a detecção de erros durante o desenvolvimento e melhorando significativamente a manutenibilidade do código. No VagasTI, todas as interfaces e componentes são tipados, garantindo robustez ao sistema.
+
+Exemplo de definição de tipos no projeto:
+
+\begin{lstlisting}[language=typescript, caption=Interfaces de tipagem do VagasTI]
+// Definição de tipos para vagas
+export interface Job {
+  id: number;
+  title: string;
+  company: string;
+  companyLogo: { uri: string };
+  level: string;
+  location: string;
+  salary: string;
+  posted: string;
+  description: string;
+  technologies: string[];
+  responsibilities: string[];
+  requirements: string[];
+  benefits: string[];
+  applicants: number;
+  saved: boolean;
+}
+
+// Definição de tipos para usuários
+export interface UserProfile {
+  name: string;
+  email: string;
+  phone: string;
+  photo: any;
+  title: string;
+  experience: number;
+  skills: string[];
+  education: Education[];
+  workExperience: WorkExperience[];
+  connections: number;
+  savedJobs: number[];
+  appliedJobs: number[];
+  notifications: boolean;
+  linkedInConnected: boolean;
+  githubConnected: boolean;
+}
+\end{lstlisting}
+
+\subsubsection{Expo}
+Expo é uma plataforma e conjunto de ferramentas construída em torno do React Native que simplifica o desenvolvimento, build, deploy e iteração rápida de aplicações. O VagasTI utiliza o Expo SDK para acesso a APIs nativas e o EAS (Expo Application Services) para build e distribuição.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{assets/images/expo-workflow.png}
+    \caption{Fluxo de desenvolvimento com Expo}
+\end{figure}
+
+\subsection{Backend}
+\begin{itemize}
+    \item \textbf{Node.js:} Ambiente de execução JavaScript server-side
+    \item \textbf{Express:} Framework web para Node.js
+    \item \textbf{PostgreSQL:} Banco de dados relacional
+    \item \textbf{Redis:} Cache e gerenciamento de sessões
+    \item \textbf{Prisma:} ORM para acesso ao banco de dados
+    \item \textbf{Socket.io:} Comunicação em tempo real
+    \item \textbf{JWT:} Autenticação baseada em tokens
+    \item \textbf{AWS S3:} Armazenamento de arquivos
+\end{itemize}
+
+\subsection{DevOps}
+\begin{itemize}
+    \item \textbf{GitHub Actions:} CI/CD automatizado
+    \item \textbf{Docker:} Contêinerização para desenvolvimento e produção
+    \item \textbf{AWS/GCP:} Infraestrutura em nuvem
+    \item \textbf{Terraform:} Infraestrutura como código
+    \item \textbf{Jest:} Framework de testes
+    \item \textbf{ESLint/Prettier:} Linting e formatação de código
+    \item \textbf{Sentry:} Monitoramento de erros
+    \item \textbf{DataDog:} Monitoramento de performance
+\end{itemize}
+
+\section{Arquitetura do Sistema}
+
+\subsection{Visão Geral da Arquitetura}
+
+O VagasTI segue uma arquitetura cliente-servidor com componentes distribuídos:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/images/system-architecture.png}
+    \caption{Arquitetura de alto nível do VagasTI}
+\end{figure}
+
+A arquitetura é composta por:
+\begin{itemize}
+    \item \textbf{Aplicativo Cliente:} Desenvolvido em React Native para iOS e Android
+    \item \textbf{API Gateway:} Gerencia requisições, autenticação e autorização
+    \item \textbf{Microserviços:} Funcionalidades específicas separadas em serviços independentes
+    \item \textbf{Bancos de Dados:} Armazenamento persistente dos dados
+    \item \textbf{Serviços de Terceiros:} Integrações com plataformas externas
+\end{itemize}
+
+\subsection{Arquitetura Frontend}
+
+O frontend do VagasTI é organizado seguindo o padrão de arquitetura orientada a componentes, com separação clara de responsabilidades:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/images/frontend-architecture.png}
+    \caption{Arquitetura do Frontend}
+\end{figure}
+
+Principais camadas:
+\begin{itemize}
+    \item \textbf{UI Components:} Componentes reutilizáveis de interface
+    \item \textbf{Screens:} Composição de componentes para formar telas completas
+    \item \textbf{Navigation:} Gerenciamento de rotas e fluxo do usuário
+    \item \textbf{State Management:} Gerenciamento de estado global e local
+    \item \textbf{Services:} Comunicação com APIs e serviços externos
+    \item \textbf{Utils:} Funções utilitárias e helpers
+\end{itemize}
+
+\subsection{Arquitetura Backend}
+
+O backend do VagasTI segue uma arquitetura de microserviços, com serviços especializados para cada domínio funcional:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/images/backend-architecture.png}
+    \caption{Arquitetura de microserviços do backend}
+\end{figure}
+
+Principais microserviços:
+\begin{itemize}
+    \item \textbf{Auth Service:} Autenticação, autorização e gestão de usuários
+    \item \textbf{Jobs Service:} Gerenciamento de vagas e candidaturas
+    \item \textbf{Profile Service:} Perfis de usuários e informações profissionais
+    \item \textbf{Notification Service:} Sistema de notificações em tempo real
+    \item \textbf{Messaging Service:} Comunicação entre usuários
+    \item \textbf{Analytics Service:} Coleta e análise de dados de utilização
+    \item \textbf{Integration Service:} Conexão com plataformas de terceiros
+\end{itemize}
+
+\section{Estrutura do Projeto}
+
+\subsection{Organização de Diretórios}
+
+O projeto VagasTI segue uma estrutura modular para facilitar a manutenção e escalabilidade:
+
+\begin{lstlisting}[language=bash, caption=Estrutura principal de diretórios]
+VagasTI/
+  ├── README.md           # Documentação do projeto
+  ├── app/                # Código-fonte da aplicação
+  │   ├── components/     # Componentes reutilizáveis
+  │   ├── data/           # Dados mockados e interfaces
+  │   ├── hooks/          # Hooks personalizados
+  │   ├── navigation/     # Configuração de navegação
+  │   ├── screens/        # Telas da aplicação
+  │   ├── services/       # Serviços e APIs
+  │   ├── store/          # Gerenciamento de estado
+  │   └── utils/          # Funções utilitárias
+  ├── assets/             # Recursos estáticos
+  │   ├── animations/     # Animações Lottie
+  │   ├── fonts/          # Fontes personalizadas
+  │   └── images/         # Imagens e ícones
+  ├── constants/          # Constantes globais
+  ├── app.json            # Configuração do Expo
+  ├── tsconfig.json       # Configuração do TypeScript
+  ├── babel.config.js     # Configuração do Babel
+  ├── package.json        # Dependências do projeto
+  ├── jest.config.js      # Configuração de testes
+  ├── .eslintrc.js        # Configuração do ESLint
+  ├── .prettierrc         # Configuração do Prettier
+  └── .github/            # Workflows de CI/CD
+\end{lstlisting}
+
+\subsection{Detalhamento de Diretórios Principais}
+
+\subsubsection{app/}
+O diretório \texttt{app} contém todo o código-fonte da aplicação, organizado em subdiretórios específicos:
+
+\begin{lstlisting}[language=bash, caption=Estrutura detalhada do diretório app/]
+app/
+  ├── components/          # Componentes reutilizáveis
+  │   ├── auth/            # Componentes de autenticação
+  │   ├── common/          # Componentes genéricos (botões, inputs, etc.)
+  │   ├── job/             # Componentes relacionados a vagas
+  │   ├── profile/         # Componentes de perfil
+  │   └── ui/              # Componentes de UI básicos
+  ├── data/                # Dados e interfaces
+  │   ├── jobs.ts          # Dados de vagas
+  │   ├── types.ts         # Definições de tipos
+  │   └── mockData.ts      # Dados mockados para desenvolvimento
+  ├── hooks/               # Hooks personalizados
+  │   ├── useAuth.ts       # Hook de autenticação
+  │   ├── useJobs.ts       # Hook para gerenciamento de vagas
+  │   └── useTheme.ts      # Hook para tema da aplicação
+  ├── navigation/          # Configuração de navegação
+  │   ├── AppNavigator.tsx # Navegação principal da aplicação
+  │   ├── AuthNavigator.tsx# Navegação de autenticação
+  │   └── index.tsx        # Exportação de navegadores
+  ├── screens/             # Telas da aplicação
+  │   ├── auth/            # Telas de autenticação
+  │   ├── jobs/            # Telas relacionadas a vagas
+  │   ├── network/         # Telas de rede/conexões
+  │   ├── notifications/   # Telas de notificações
+  │   └── profile/         # Telas de perfil
+  ├── services/            # Serviços e APIs
+  │   ├── api.ts           # Cliente API base
+  │   ├── authService.ts   # Serviço de autenticação
+  │   └── jobsService.ts   # Serviço de vagas
+  ├── store/               # Gerenciamento de estado
+  │   ├── auth/            # Estado de autenticação
+  │   ├── jobs/            # Estado de vagas
+  │   └── index.ts         # Configuração do store
+  └── utils/               # Funções utilitárias
+      ├── formatting.ts    # Formatação de dados
+      ├── validation.ts    # Validação de formulários
+      └── storage.ts       # Interação com armazenamento local
+\end{lstlisting}
+
+\subsubsection{assets/}
+O diretório \texttt{assets} contém todos os recursos estáticos utilizados na aplicação:
+
+\begin{lstlisting}[language=bash, caption=Estrutura do diretório assets/]
+assets/
+  ├── animations/      # Animações em formato Lottie
+  │   ├── loading.json # Animação de carregamento
+  │   └── success.json # Animação de sucesso
+  ├── fonts/           # Fontes personalizadas
+  │   ├── Roboto/      # Família Roboto
+  │   └── Inter/       # Família Inter
+  └── images/          # Imagens e ícones
+      ├── logos/       # Logos da aplicação
+      ├── icons/       # Ícones de UI
+      ├── placeholders/# Imagens placeholder
+      └── backgrounds/ # Imagens de fundo
+\end{lstlisting}
+
+\section{Detalhamento de Componentes}
+
+\subsection{Componentes Principais}
+
+\subsubsection{app/data/jobs.ts}
+Este arquivo contém as definições de interfaces e dados mockados para as vagas de emprego:
+
+\begin{lstlisting}[language=typescript, caption=Estrutura do arquivo jobs.ts]
+// Interfaces
+export interface Job {
+  id: number;
+  title: string;
+  company: string;
+  companyLogo: { uri: string };
+  level: string;
+  location: string;
+  salary: string;
+  posted: string;
+  description: string;
+  technologies: string[];
+  responsibilities: string[];
+  requirements: string[];
+  benefits: string[];
+  applicants: number;
+  saved: boolean;
+}
+
+// Dados mockados
+export const jobs: Job[] = [
+  {
+    id: 1,
+    title: "Desenvolvedor Frontend React - Estágio",
+    company: "Google",
+    companyLogo: { uri: 'https://logo.clearbit.com/google.com' },
+    level: "Estágio",
+    location: "Remoto",
+    salary: "R$ 1.500,00",
+    posted: "2 dias atrás",
+    description: "Estágio para desenvolvedores interessados em React...",
+    technologies: ["JavaScript", "React", "HTML", "CSS"],
+    responsibilities: [...],
+    requirements: [...],
+    benefits: [...],
+    applicants: 23,
+    saved: false
+  },
+  // Mais vagas...
+];
+\end{lstlisting}
+
+\subsubsection{app/screens/JobsScreen.tsx}
+Tela principal que exibe a lista de vagas disponíveis:
+
+\begin{lstlisting}[language=typescript, caption=Estrutura simplificada do JobsScreen.tsx]
+import React, { useState, useEffect } from 'react';
+import { View, FlatList, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { jobs } from '../data/jobs';
+import JobCard from '../components/job/JobCard';
+import FilterBar from '../components/job/FilterBar';
+import { useTheme } from '../hooks/useTheme';
+
+export default function JobsScreen({ navigation }) {
+  const [searchText, setSearchText] = useState('');
+  const [selectedFilter, setSelectedFilter] = useState('Todos');
+  const [jobList, setJobList] = useState(jobs);
+  const { theme } = useTheme();
+  
+  // Filtragem de vagas baseada em busca e filtros
+  const filteredJobs = jobList.filter(job => {
+    const matchesSearch = job.title.toLowerCase().includes(searchText.toLowerCase());
+    const matchesFilter = selectedFilter === 'Todos' || job.level === selectedFilter;
+    return matchesSearch && matchesFilter;
+  });
+  
+  return (
+    <View style={[styles.container, { backgroundColor: theme.background }]}>
+      <View style={styles.header}>
+        <Text style={[styles.mainTitle, { color: theme.text }]}>Vagas de TI</Text>
+        <Text style={[styles.subtitle, { color: theme.textSecondary }]}>
+          Encontre as melhores oportunidades em tecnologia
+        </Text>
+      </View>
+      
+      <View style={[styles.searchContainer, { backgroundColor: theme.searchBackground }]}>
+        <TextInput
+          style={[styles.searchInput, { color: theme.text }]}
+          placeholder="Buscar vagas..."
+          placeholderTextColor={theme.textSecondary}
+          value={searchText}
+          onChangeText={setSearchText}
+        />
+      </View>
+      
+      <FilterBar
+        filters={['Todos', 'Estágio', 'Júnior', 'Pleno', 'Sênior']}
+        selectedFilter={selectedFilter}
+        onSelectFilter={setSelectedFilter}
+        theme={theme}
+      />
+      
+      <FlatList
+        data={filteredJobs}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => (
+          <JobCard 
+            job={item} 
+            onPress={() => navigation.navigate('JobDetail', { jobId: item.id })}
+            theme={theme}
+            toggleSaved={() => toggleSaveJob(item.id)}
+          />
+        )}
+        ListEmptyComponent={
+          <View style={styles.emptyContainer}>
+            <Text style={[styles.emptyText, { color: theme.textSecondary }]}>
+              Nenhuma vaga encontrada
+            </Text>
+          </View>
+        }
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 16,
+  },
+  header: {
+    marginBottom: 24,
+  },
+  mainTitle: {
+    fontSize: 28,
+    fontWeight: 'bold',
+  },
+  subtitle: {
+    fontSize: 16,
+    marginTop: 4,
+  },
+  searchContainer: {
+    borderRadius: 8,
+    padding: 12,
+    marginBottom: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.2,
+    shadowRadius: 1.5,
+    elevation: 2,
+  },
+  searchInput: {
+    fontSize: 16,
+  },
+  emptyContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 32,
+  },
+  emptyText: {
+    fontSize: 16,
+  },
+});
+\end{lstlisting}
+
+\subsubsection{app/components/job/JobCard.tsx}
+Componente que exibe uma vaga individual na lista de vagas:
+
+\begin{lstlisting}[language=typescript, caption=Componente JobCard.tsx]
+import React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { Job } from '../../data/jobs';
+import TechnologyBadge from './TechnologyBadge';
+
+interface JobCardProps {
+  job: Job;
+  onPress: (job: Job) => void;
+  theme: any;
+  toggleSaved: (jobId: number) => void;
+}
+
+const JobCard: React.FC<JobCardProps> = ({ job, onPress, theme, toggleSaved }) => {
+  const getLevelColor = (level: string) => {
+    const baseColors = {
+      'Estágio': theme === 'dark' ? '#388E3C' : '#4CAF50',
+      'Júnior': theme === 'dark' ? '#1976D2' : '#2196F3',
+      'Pleno': theme === 'dark' ? '#F57C00' : '#FF9800',
+      'Sênior': theme === 'dark' ? '#D32F2F' : '#F44336',
+      'default': theme === 'dark' ? '#757575' : '#9E9E9E',
+    };
+    
+    return baseColors[level] || baseColors['default'];
+  };
+
+  return (
+    <TouchableOpacity 
+      style={[styles.card, { backgroundColor: theme.card }]} 
+      onPress={() => onPress(job)}
+    >
+      <View style={styles.cardHeader}>
+        <View style={styles.companyInfo}>
+          <Image source={job.companyLogo} style={styles.companyLogo} />
+          <View>
+            <Text style={[styles.title, { color: theme.text }]}>{job.title}</Text>
+            <Text style={[styles.companyName, { color: theme.textSecondary }]}>
+              {job.company}
+            </Text>
+          </View>
+        </View>
+        <TouchableOpacity onPress={() => toggleSaved(job.id)}>
+          <Text style={styles.saveIcon}>{job.saved ? '★' : '☆'}</Text>
+        </TouchableOpacity>
+      </View>
+      
+      <View style={[styles.cardTagsContainer, { borderColor: theme.border }]}>
+        <View style={[styles.levelBadge, { backgroundColor: getLevelColor(job.level) }]}>
+          <Text style={styles.levelText}>{job.level}</Text>
+        </View>
+        <View style={[styles.tag, { backgroundColor: theme.detailsContainer }]}>
+          <Text style={[styles.tagText, { color: theme.textDetail }]}>{job.location}</Text>
+        </View>
+        <View style={[styles.tag, { backgroundColor: theme.detailsContainer }]}>
+          <Text style={[styles.tagText, { color: theme.textDetail }]}>{job.salary}</Text>
+        </View>
+      </View>
+      
+      <Text 
+        style={[styles.description, { color: theme.textSecondary }]} 
+        numberOfLines={2}
+      >
+        {job.description}
+      </Text>
+      
+      <View style={styles.techContainer}>
+        {job.technologies && job.technologies.map((tech, index) => (
+          <TechnologyBadge key={index} tech={tech} theme={theme} />
+        ))}
+      </View>
+      
+      <View style={styles.cardFooter}>
+        <Text style={[styles.postedText, { color: theme.textSecondary }]}>
+          Publicada {job.posted}
+        </Text>
+        <Text style={[styles.applicantsText, { color: theme.textSecondary }]}>
+          {job.applicants} candidatos
+        </Text>
+      </View>
+    </TouchableOpacity>
+  );
+};
+
+const styles = StyleSheet.create({
+  card: {
+    borderRadius: 8,
+    padding: 16,
+    marginBottom: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.2,
+    shadowRadius: 1.5,
+    elevation: 2,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: 12,
+  },
+  companyInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  companyLogo: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    marginRight: 10,
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginBottom: 2,
+  },
+  companyName: {
+    fontSize: 14,
+  },
+  saveIcon: {
+    fontSize: 24,
+    color: '#FFD700',
+  },
+  cardTagsContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginBottom: 12,
+    paddingBottom: 12,
+    borderBottomWidth: 1,
+  },
+  levelBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 4,
+    marginRight: 8,
+    marginBottom: 8,
+  },
+  levelText: {
+    color: 'white',
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+  tag: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 4,
+    marginRight: 8,
+    marginBottom: 8,
+  },
+  tagText: {
+    fontSize: 12,
+  },
+  description: {
+    fontSize: 14,
+    marginBottom: 12,
+  },
+  techContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginBottom: 12,
+  },
+  cardFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  postedText: {
+    fontSize: 12,
+  },
+  applicantsText: {
+    fontSize: 12,
+  },
+});
+
+export default JobCard;
+\end{lstlisting}
+
+\chapter{Funcionalidades}
+
+\section{Recursos do Usuário}
+
+\subsection{Sistema de Autenticação}
+O VagasTI oferece um sistema completo de autenticação e autorização:
+
+\begin{itemize}
+    \item \textbf{Registro de Usuários:} Cadastro com e-mail/senha ou via redes sociais
+    \item \textbf{Login:} Autenticação segura com JWT
+    \item \textbf{Recuperação de Senha:} Fluxo de recuperação via e-mail
+    \item \textbf{Login Social:} Integração com GitHub, LinkedIn e Google
+    \item \textbf{2FA:} Autenticação de dois fatores (opcional)
+    \item \textbf{Sessões:} Gerenciamento de sessões ativas
+\end{itemize}
+
+\subsection{Perfil Profissional}
+O perfil do usuário no VagasTI é um currículo digital completo:
+
+\begin{itemize}
+    \item \textbf{Dados Pessoais:} Nome, foto, contato, localização
+    \item \textbf{Título e Resumo:} Descrição profissional sucinta
+    \item \textbf{Experiência Profissional:} Histórico de empregos e projetos
+    \item \textbf{Educação:} Formação acadêmica e certificações
+    \item \textbf{Habilidades Técnicas:} Competências e níveis de proficiência
+    \item \textbf{Portfólio:} Projetos e trabalhos relevantes
+    \item \textbf{Disponibilidade:} Preferências de contratação (CLT, PJ, Freelance)
+    \item \textbf{Preferências:} Tipo de trabalho, faixa salarial desejada, etc.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{assets/images/profile-screen.png}
+    \caption{Tela de Perfil do VagasTI}
+\end{figure}
+
+\subsection{Busca e Filtragem de Vagas}
+O sistema de busca do VagasTI é otimizado para o mercado de TI:
+
+\begin{itemize}
+    \item \textbf{Busca por Palavras-chave:} Tecnologias, cargos, empresas
+    \item \textbf{Filtros Avançados:}
+    \begin{itemize}
+        \item Nível de Senioridade (Estágio, Júnior, Pleno, Sênior)
+        \item Modalidade (Presencial, Híbrido, Remoto)
+        \item Localização (Cidade, Estado, País)
+        \item Faixa Salarial
+        \item Tecnologias Específicas
+        \item Tipo de Contratação (CLT, PJ, Freelance)
+    \end{itemize}
+    \item \textbf{Match Inteligente:} Recomendação de vagas baseada no perfil
+    \item \textbf{Vagas Salvas:} Favoritos para candidatura posterior
+    \item \textbf{Histórico de Buscas:} Acesso rápido a buscas anteriores
+\end{itemize}
+
+\subsection{Candidaturas}
+O processo de candidatura no VagasTI é simplificado e rastreável:
+
+\begin{itemize}
+    \item \textbf{Candidatura com Um Clique:} Processo simplificado
+    \item \textbf{Perguntas Customizadas:} Campos específicos por vaga
+    \item \textbf{Status de Candidatura:} Acompanhamento em tempo real
+    \item \textbf{Histórico de Candidaturas:} Registro completo
+    \item \textbf{Feedbacks:} Retorno dos recrutadores
+    \item \textbf{Agendamento de Entrevistas:} Integração com calendário
+\end{itemize}
+
+\subsection{Rede de Conexões}
+A rede profissional do VagasTI facilita o networking:
+
+\begin{itemize}
+    \item \textbf{Conexões:} Adicionar e gerenciar contatos profissionais
+    \item \textbf{Recomendações:} Endosso de habilidades técnicas
+    \item \textbf{Sugestões:} Sugestão inteligente de conexões relevantes
+    \item \textbf{Atividade:} Atualizações de atividades da rede
+    \item \textbf{Mensagens:} Comunicação direta entre usuários
+    \item \textbf{Grupos:} Comunidades por tecnologia ou interesse
+\end{itemize}
+
+\subsection{Notificações}
+O sistema de notificações mantém o usuário informado:
+
+\begin{itemize}
+    \item \textbf{Novas Vagas:} Alertas de vagas compatíveis com o perfil
+    \item \textbf{Candidaturas:} Atualizações de status de candidaturas
+    \item \textbf{Conexões:} Solicitações e atualizações de rede
+    \item \textbf{Mensagens:} Alertas de novas mensagens
+    \item \textbf{Eventos:} Notificações de eventos relevantes
+    \item \textbf{Preferências:} Controle fino do tipo de notificações
+\end{itemize}
+
+\section{Recursos para Empresas}
+
+\subsection{Gestão de Vagas}
+Para recrutadores, o VagasTI oferece:
+
+\begin{itemize}
+    \item \textbf{Publicação de Vagas:} Interface intuitiva para criação de vagas
+    \item \textbf{Templates:} Modelos pré-definidos por categoria
+    \item \textbf{Gestão de Candidaturas:} Dashboard de acompanhamento
+    \item \textbf{Pipeline de Recrutamento:} Fluxo personalizado
+    \item \textbf{ATS Integrado:} Sistema de rastreamento de candidatos
+    \item \textbf{Analytics:} Métricas de performance de vagas
+\end{itemize}
+
+\subsection{Perfil da Empresa}
+Recursos para construção de marca empregadora:
+
+\begin{itemize}
+    \item \textbf{Página da Empresa:} Informações, cultura, benefícios
+    \item \textbf{Equipe:} Apresentação da equipe de tecnologia
+    \item \textbf{Stack Tecnológico:} Exibição das tecnologias utilizadas
+    \item \textbf{Ambiente de Trabalho:} Fotos e descrição do ambiente
+    \item \textbf{Depoimentos:} Relatos de colaboradores
+    \item \textbf{Eventos:} Divulgação de eventos da empresa
+\end{itemize}
+
+\subsection{Matching e Busca de Candidatos}
+Ferramentas para encontrar talentos adequados:
+
+\begin{itemize}
+    \item \textbf{Busca Avançada:} Filtragem por skills, experiência, etc.
+    \item \textbf{Matching Automático:} Sugestão de candidatos compatíveis
+    \item \textbf{Testes Técnicos:} Desafios customizados
+    \item \textbf{Avaliações:} Feedback estruturado sobre candidatos
+    \item \textbf{Prospecção:} Abordagem de candidatos passivos
+    \item \textbf{Talent Pool:} Banco de talentos para futuras oportunidades
+\end{itemize}
+
+\chapter{Interface de Usuário}
+
+\section{Design System}
+
+\subsection{Princípios de Design}
+O VagasTI segue princípios claros de design:
+
+\begin{itemize}
+    \item \textbf{Simplicidade:} Interfaces limpas e diretas ao ponto
+    \item \textbf{Consistência:} Comportamentos e estilos padronizados
+    \item \textbf{Acessibilidade:} Conformidade com WCAG 2.1 AA
+    \item \textbf{Responsividade:} Adaptação a diferentes tamanhos de tela
+    \item \textbf{Clareza Visual:} Hierarquia clara de informações
+    \item \textbf{Feedback Imediato:} Respostas visuais a interações
+\end{itemize}
+
+\subsection{Paleta de Cores}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/images/color-palette.png}
+    \caption{Paleta de cores do VagasTI}
+\end{figure}
+
+A paleta de cores é baseada em:
+\begin{itemize}
+    \item \textbf{Primária:} Azul (\#2196F3) - Transmite profissionalismo e confiança
+    \item \textbf{Secundária:} Laranja (\#FF9800) - Adiciona energia e dinamismo
+    \item \textbf{Acentos:} Verde (\#4CAF50), Vermelho (\#F44336) - Para feedback e alertas
+    \item \textbf{Neutros:} Tons de cinza para texto e backgrounds
+    \item \textbf{Modo Escuro:} Variações otimizadas para baixa luminosidade
+\end{itemize}
+
+\subsection{Tipografia}
+O sistema tipográfico prioriza legibilidade em dispositivos móveis:
+
+\begin{itemize}
+    \item \textbf{Família Principal:} Roboto - Alta legibilidade em telas
+    \item \textbf{Família Complementar:} Inter - Para elementos de UI
+    \item \textbf{Hierarquia:} Sistema escalar de tamanhos (12px, 14px, 16px, 20px, 24px, 32px)
+    \item \textbf{Pesos:} Regular (400), Medium (500), Bold (700)
+    \item \textbf{Otimização:} Espaçamento e altura de linha adaptados para dispositivos móveis
+\end{itemize}
+
+\subsection{Componentes}
+O VagasTI possui uma biblioteca de componentes reutilizáveis:
+
+\begin{itemize}
+    \item \textbf{Botões:} Primário, secundário, terciário, ícone
+    \item \textbf{Inputs:} Text, select, checkbox, radio, switch
+    \item \textbf{Cards:} Vaga, perfil, notificação, conexão
+    \item \textbf{Navegação:} Tab bar, headers, modais
+    \item \textbf{Feedback:} Toast, alertas, placeholders
+    \item \textbf{Loaders:} Indicadores de carregamento e progresso
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/images/component-library.png}
+    \caption{Biblioteca de componentes do VagasTI}
+\end{figure}
+
+\section{Fluxos de Usuário}
+
+\subsection{Fluxo de Autenticação}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/images/auth-flow.png}
+    \caption{Fluxo de autenticação do usuário}
+\end{figure}
+
+O fluxo de autenticação inclui:
+\begin{itemize}
+    \item Tela inicial (onboarding)
+    \item Login com email/senha
+    \item Login social (GitHub, LinkedIn, Google)
+    \item Cadastro de novo usuário
+    \item Recuperação de senha
+    \item Verificação em duas etapas (opcional)
+\end{itemize}
+
+\subsection{Fluxo de Busca e Candidatura}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/images/job-flow.png}
+    \caption{Fluxo de busca e candidatura a vagas}
+\end{figure}
+
+O fluxo de busca e candidatura inclui:
+\begin{itemize}
+    \item Exploração de vagas na tela inicial
+    \item Busca por palavras-chave
+    \item Aplicação de filtros avançados
+    \item Visualização de detalhes da vaga
+    \item Salvar vaga para candidatura posterior
+    \item Processo de candidatura
+    \item Acompanhamento de candidatura
+\end{itemize}
+
+\subsection{Fluxo de Networking}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/images/network-flow.png}
+    \caption{Fluxo de rede e conexões}
+\end{figure}
+
+O fluxo de networking inclui:
+\begin{itemize}
+    \item Exploração de conexões sugeridas
+    \item Busca por pessoas e empresas
+    \item Visualização de perfis
+    \item Envio de convites de conexão
+    \item Gerenciamento de conexões existentes
+    \item Interações (mensagens, recomendações)
+\end{itemize}
+
+\chapter{Implementação e Desenvolvimento}
+
+\section{Configuração do Ambiente}
+
+\subsection{Requisitos do Sistema}
+Para desenvolver o VagasTI, são necessários:
+
+\begin{itemize}
+    \item \textbf{Node.js:} Versão 16 ou superior
+    \item \textbf{npm:} Versão 8 ou superior ou Yarn 1.22+
+    \item \textbf{Git:} Controle de versão
+    \item \textbf{Expo CLI:} Para desenvolvimento React Native
+    \item \textbf{Android Studio:} Para emulação Android
+    \item \textbf{Xcode:} Para emulação iOS (apenas macOS)
+    \item \textbf{VS Code:} Recomendado como IDE
+    \item \textbf{JDK:} Versão 11 ou superior
+\end{itemize}
+
+\subsection{Instalação e Configuração}
+
+\subsubsection{Clone do Repositório}
+\begin{lstlisting}[language=bash, caption=Clonando o repositório]
+git clone https://github.com/techjobs/vagasti-app.git
+cd vagasti-app
+\end{lstlisting}
+
+\subsubsection{Instalação de Dependências}
+\begin{lstlisting}[language=bash, caption=Instalando dependências]
+# Usando npm
+npm install
+
+# Ou usando yarn
+yarn
+\end{lstlisting}
+
+\subsubsection{Configuração do Ambiente}
+\begin{lstlisting}[language=bash, caption=Configurando variáveis de ambiente]
+cp .env.example .env
+# Edite o arquivo .env com as suas configurações
+\end{lstlisting}
+
+\subsection{Executando o Projeto}
+
+\subsubsection{Desenvolvimento Local}
+\begin{lstlisting}[language=bash, caption=Iniciando o projeto localmente]
+# Iniciar o projeto
+npm start
+# ou
+yarn start
+
+# Executar no Android
+npm run android
+# ou
+yarn android
+
+# Executar no iOS
+npm run ios
+# ou
+yarn ios
+\end{lstlisting}
+
+\subsubsection{Utilizando Expo Go}
+O aplicativo pode ser testado em dispositivos físicos utilizando o Expo Go:
+
+\begin{enumerate}
+    \item Instale o aplicativo Expo Go (App Store ou Google Play)
+    \item Execute \texttt{npm start} ou \texttt{yarn start}
+    \item Escaneie o QR code com o Expo Go (Android) ou Câmera (iOS)
+\end{enumerate}
+
+\section{Estrutura de Dados}
+
+\subsection{Modelo de Dados}
+
+O VagasTI utiliza o seguinte modelo de dados:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/images/data-model.png}
+    \caption{Modelo de dados simplificado do VagasTI}
+\end{figure}
+
+Principais entidades:
+\begin{itemize}
+    \item \textbf{User:} Dados do usuário e autenticação
+    \item \textbf{Profile:} Perfil profissional detalhado
+    \item \textbf{Job:} Vagas de emprego
+    \item \textbf{Company:} Dados da empresa
+    \item \textbf{Application:} Candidaturas
+    \item \textbf{Connection:} Conexões entre usuários
+    \item \textbf{Notification:} Sistema de notificações
+    \item \textbf{Message:} Sistema de mensagens
+\end{itemize}
+
+\subsection{Exemplo de Esquema de Dados}
+
+\begin{lstlisting}[language=typescript, caption=Esquemas de dados principais]
+// Esquema User
+interface User {
+  id: string;
+  email: string;
+  name: string;
+  passwordHash: string;
+  createdAt: Date;
+  updatedAt: Date;
+  lastLogin: Date;
+  isActive: boolean;
+  isEmailVerified: boolean;
+  role: 'candidate' | 'recruiter' | 'admin';
+  profile: Profile;
+  applications: Application[];
+  connections: Connection[];
+  notifications: Notification[];
+  savedJobs: string[]; // IDs das vagas salvas
+}
+
+// Esquema Profile
+interface Profile {
+  userId: string;
+  photo: string;
+  title: string;
+  bio: string;
+  phone: string;
+  location: {
+    city: string;
+    state: string;
+    country: string;
+  };
+  skills: Skill[];
+  experience: WorkExperience[];
+  education: Education[];
+  socialLinks: {
+    github?: string;
+    linkedin?: string;
+    portfolio?: string;
+  };
+  preferences: {
+    jobTypes: string[];
+    workModalities: string[];
+    salaryExpectation: {
+      min: number;
+      max: number;
+      currency: string;
+    };
+    isOpenToWork: boolean;
+  };
+}
+
+// Esquema Job
+interface Job {
+  id: string;
+  title: string;
+  company: string;
+  companyId: string;
+  companyLogo: string;
+  description: string;
+  location: {
+    city?: string;
+    state?: string;
+    country: string;
+    isRemote: boolean;
+    isHybrid: boolean;
+  };
+  salary: {
+    min?: number;
+    max?: number;
+    currency: string;
+    isNegotiable: boolean;
+  };
+  requirements: string[];
+  responsibilities: string[];
+  benefits: string[];
+  technologies: string[];
+  level: 'Estágio' | 'Júnior' | 'Pleno' | 'Sênior' | 'Especialista';
+  contractType: 'CLT' | 'PJ' | 'Freelance' | 'Estágio';
+  postedAt: Date;
+  expiresAt: Date;
+  isActive: boolean;
+  applications: Application[];
+}
+\end{lstlisting}
+
+\section{Arquitetura de Software}
+
+\subsection{Padrões Arquiteturais}
+
+O VagasTI utiliza uma combinação de padrões arquiteturais:
+
+\begin{itemize}
+    \item \textbf{Clean Architecture:} Separação de responsabilidades em camadas
+    \item \textbf{Repository Pattern:} Abstração de acesso a dados
+    \item \textbf{Container/Presenter:} Separação de lógica e apresentação
+    \item \textbf{Strategy Pattern:} Para implementações de autenticação e filtragem
+    \item \textbf{Observer Pattern:} Para notificações e updates em tempo real
+    \item \textbf{Factory Method:} Criação de objetos complexos
+\end{itemize}
+
+\subsection{Exemplo de Implementação - Clean Architecture}
+
+\begin{lstlisting}[language=typescript, caption=Implementação da Clean Architecture]
+// Domain - Entidades e Regras de Negócio
+export interface Job {
+  id: string;
+  title: string;
+  // ... outros campos
+}
+
+// Use Cases - Lógica de Aplicação
+export class GetJobsUseCase {
+  constructor(private jobRepository: JobRepository) {}
+
+  async execute(filters: JobFilters): Promise<Job[]> {
+    return this.jobRepository.findJobs(filters);
+  }
+}
+
+// Interface Adapters - Repositórios
+export interface JobRepository {
+  findJobs(filters: JobFilters): Promise<Job[]>;
+  findJobById(id: string): Promise<Job | null>;
+  saveJob(job: Job): Promise<Job>;
+}
+
+// Implementação do Repositório
+export class ApiJobRepository implements JobRepository {
+  constructor(private apiClient: ApiClient) {}
+
+  async findJobs(filters: JobFilters): Promise<Job[]> {
+    const response = await this.apiClient.get('/jobs', { params: filters });
+    return response.data;
+  }
+
+  // ... outros métodos
+}
+
+// Frameworks & Drivers - UI Components
+export const JobsScreen: React.FC = () => {
+  const jobsUseCase = new GetJobsUseCase(
+    new ApiJobRepository(new AxiosApiClient())
+  );
+
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [filters, setFilters] = useState<JobFilters>({});
+
+  useEffect(() => {
+    const loadJobs = async () => {
+      const result = await jobsUseCase.execute(filters);
+      setJobs(result);
+    };
+    
+    loadJobs();
+  }, [filters]);
+  
+  return (
+    <View style={styles.container}>
+      <FiltersComponent filters={filters} onChangeFilters={setFilters} />
+      <JobsList jobs={jobs} />
+    </View>
+  );
+};
+\end{lstlisting}
+
+\subsection{Gerenciamento de Estado}
+
+O VagasTI utiliza uma abordagem mista para gerenciamento de estado:
+
+\begin{itemize}
+    \item \textbf{Estado Local:} React Hooks (useState, useReducer) para estado de componentes
+    \item \textbf{Estado Global:} Context API para estados compartilhados em pequena escala
+    \item \textbf{Estado Complexo:} Redux para gerenciamento de estado mais complexo
+    \item \textbf{Estado Persistente:} AsyncStorage para persistência local
+    \item \textbf{Estado de Formulários:} Formik para gerenciamento de formulários
+\end{itemize}
+
+\begin{lstlisting}[language=typescript, caption=Gerenciamento de Estado com Context API]
+// Auth Context
+interface AuthState {
+  user: User | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  error: string | null;
+}
+
+interface AuthContextType {
+  state: AuthState;
+  login: (email: string, password: string) => Promise<void>;
+  logout: () => Promise<void>;
+  register: (data: RegisterData) => Promise<void>;
+}
+
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+// Auth Provider
+export const AuthProvider: React.FC = ({ children }) => {
+  const [state, dispatch] = useReducer(authReducer, initialAuthState);
+  const authService = new AuthService();
+  
+  const login = async (email: string, password: string) => {
+    try {
+      dispatch({ type: 'LOGIN_REQUEST' });
+      const user = await authService.login(email, password);
+      dispatch({ type: 'LOGIN_SUCCESS', payload: user });
+    } catch (error) {
+      dispatch({ 
+        type: 'LOGIN_FAILURE', 
+        payload: error instanceof Error ? error.message : 'Erro desconhecido' 
+      });
+    }
+  };
+  
+  const logout = async () => {
+    try {
+      await authService.logout();
+      dispatch({ type: 'LOGOUT' });
+    } catch (error) {
+      console.error('Erro ao realizar logout:', error);
+    }
+  };
+  
+  const register = async (data: RegisterData) => {
+    try {
+      dispatch({ type: 'REGISTER_REQUEST' });
+      const user = await authService.register(data);
+      dispatch({ type: 'REGISTER_SUCCESS', payload: user });
+    } catch (error) {
+      dispatch({ 
+        type: 'REGISTER_FAILURE', 
+        payload: error instanceof Error ? error.message : 'Erro desconhecido' 
+      });
+    }
+  };
+  
+  return (
+    <AuthContext.Provider value={{ state, login, logout, register }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+// Hook para uso do contexto
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (context === undefined) {
+    throw new Error('useAuth deve ser usado dentro de um AuthProvider');
+  }
+  return context;
+};
+\end{lstlisting}
+
+\section{Navegação}
+
+\subsection{Estrutura de Navegação}
+
+A navegação no VagasTI é implementada usando o React Navigation:
+
+\begin{lstlisting}[language=typescript, caption=Estrutura de Navegação]
+// Navegação principal
+const AppStack = createStackNavigator();
+const AuthStack = createStackNavigator();
+const TabNavigator = createBottomTabNavigator();
+
+// Navegador de autenticação
+export const AuthNavigator = () => {
+  return (
+    <AuthStack.Navigator screenOptions={{ headerShown: false }}>
+      <AuthStack.Screen name="Login" component={LoginScreen} />
+      <AuthStack.Screen name="Register" component={RegisterScreen} />
+      <AuthStack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+    </AuthStack.Navigator>
+  );
+};
+
+// Navegador de abas
+export const TabsNavigator = () => {
+  return (
+    <TabNavigator.Navigator
+      screenOptions={({ route }) => ({
+        tabBarIcon: ({ focused, color, size }) => {
+          // Lógica para ícones das abas
+          let iconName;
+          if (route.name === 'Jobs') {
+            iconName = focused ? 'briefcase' : 'briefcase-outline';
+          } else if (route.name === 'Network') {
+            iconName = focused ? 'people' : 'people-outline';
+          } else if (route.name === 'Notifications') {
+            iconName = focused ? 'notifications' : 'notifications-outline';
+          } else if (route.name === 'Profile') {
+            iconName = focused ? 'person' : 'person-outline';
+          }
+          return <Icon name={iconName} size={size} color={color} />;
+        },
+      })}
+    >
+      <TabNavigator.Screen name="Jobs" component={JobsNavigator} />
+      <TabNavigator.Screen name="Network" component={NetworkNavigator} />
+      <TabNavigator.Screen name="Notifications" component={NotificationsScreen} />
+      <TabNavigator.Screen name="Profile" component={ProfileNavigator} />
+    </TabNavigator.Navigator>
+  );
+};
+
+// Navegador principal
+export const AppNavigator = () => {
+  const { state } = useAuth();
+  
+  return (
+    <NavigationContainer>
+      {state.isLoading ? (
+        // Tela de splash/carregamento
+        <LoadingScreen />
+      ) : state.isAuthenticated ? (
+        // Usuário autenticado
+        <TabsNavigator />
+      ) : (
+        // Usuário não autenticado
+        <AuthNavigator />
+      )}
+    </NavigationContainer>
+  );
+};
+\end{lstlisting}
+
+\subsection{Navegação Profunda (Deep Linking)}
+
+O VagasTI suporta deep linking para acesso direto a recursos específicos:
+
+\begin{lstlisting}[language=typescript, caption=Configuração de Deep Linking]
+// Em app.json
+{
+  "expo": {
+    "scheme": "vagasti",
+    "linking": {
+      "prefixes": ["vagasti://", "https://vagasti.app"],
+      "config": {
+        "screens": {
+          "Jobs": {
+            "screens": {
+              "JobDetail": "job/:id"
+            }
+          },
+          "Profile": {
+            "screens": {
+              "UserProfile": "user/:id"
+            }
+          },
+          "Network": {
+            "screens": {
+              "ConnectionDetail": "connection/:id"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+\end{lstlisting}
+
+\section{Comunicação com Backend}
+
+\subsection{Cliente API}
+
+A comunicação com o backend é realizada através de um cliente API baseado em Axios:
+
+\begin{lstlisting}[language=typescript, caption=Cliente API]
+// Cliente API base
+export class ApiClient {
+  private axiosInstance: AxiosInstance;
+  
+  constructor() {
+    this.axiosInstance = axios.create({
+      baseURL: Config.API_URL,
+      timeout: 15000,
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      }
+    });
+    
+    // Interceptor para token de autenticação
+    this.axiosInstance.interceptors.request.use(
+      async (config) => {
+        const token = await AsyncStorage.getItem('@VagasTI:token');
+        if (token) {
+          config.headers.Authorization = `Bearer ${token}`;
+        }
+        return config;
+      },
+      (error) => Promise.reject(error)
+    );
+    
+    // Interceptor para tratamento de erros
+    this.axiosInstance.interceptors.response.use(
+      (response) => response,
+      (error) => {
+        if (error.response?.status === 401) {
+          // Lógica para refresh token ou logout
+          eventEmitter.emit('unauthorized');
+        }
+        return Promise.reject(error);
+      }
+    );
+  }
+  
+  async get<T>(url: string, config?: AxiosRequestConfig): Promise<AxiosResponse<T>> {
+    return this.axiosInstance.get<T>(url, config);
+  }
+  
+  async post<T>(url: string, data?: any, config?: AxiosRequestConfig): Promise<AxiosResponse<T>> {
+    return this.axiosInstance.post<T>(url, data, config);
+  }
+  
+  async put<T>(url: string, data?: any, config?: AxiosRequestConfig): Promise<AxiosResponse<T>> {
+    return this.axiosInstance.put<T>(url, data, config);
+  }
+  
+  async delete<T>(url: string, config?: AxiosRequestConfig): Promise<AxiosResponse<T>> {
+    return this.axiosInstance.delete<T>(url, config);
+  }
+}
+\end{lstlisting}
+
+\subsection{Serviços}
+
+Os serviços encapsulam a lógica de comunicação com o backend:
+
+\begin{lstlisting}[language=typescript, caption=Serviço de Vagas]
+// Serviço de Vagas
+export class JobService {
+  private apiClient: ApiClient;
+  
+  constructor() {
+    this.apiClient = new ApiClient();
+  }
+  
+  async getJobs(filters: JobFilters): Promise<Job[]> {
+    try {
+      const response = await this.apiClient.get<Job[]>('/jobs', { params: filters });
+      return response.data;
+    } catch (error) {
+      console.error('Erro ao buscar vagas:', error);
+      throw error;
+    }
+  }
+  
+  async getJobById(jobId: string): Promise<Job> {
+    try {
+      const response = await this.apiClient.get<Job>(`/jobs/${jobId}`);
+      return response.data;
+    } catch (error) {
+      console.error(`Erro ao buscar vaga ${jobId}:`, error);
+      throw error;
+    }
+  }
+  
+  async applyToJob(jobId: string, applicationData: JobApplication): Promise<void> {
+    try {
+      await this.apiClient.post(`/jobs/${jobId}/apply`, applicationData);
+    } catch (error) {
+      console.error(`Erro ao candidatar-se à vaga ${jobId}:`, error);
+      throw error;
+    }
+  }
+  
+  async saveJob(jobId: string): Promise<void> {
+    try {
+      await this.apiClient.post(`/jobs/${jobId}/save`);
+    } catch (error) {
+      console.error(`Erro ao salvar vaga ${jobId}:`, error);
+      throw error;
+    }
+  }
+  
+  async unsaveJob(jobId: string): Promise<void> {
+    try {
+      await this.apiClient.delete(`/jobs/${jobId}/save`);
+    } catch (error) {
+      console.error(`Erro ao remover vaga salva ${jobId}:`, error);
+      throw error;
+    }
+  }
+}
+\end{lstlisting}
+
+\chapter{Testes e Qualidade}
+
+\section{Estratégia de Testes}
+
+\subsection{Testes Unitários}
+O VagasTI utiliza Jest para testes unitários de componentes e lógica de negócios:
+
+\begin{lstlisting}[language=typescript, caption=Exemplo de Teste Unitário]
+// Teste de um hook personalizado
+import { renderHook, act } from '@testing-library/react-hooks';
+import { useAuth } from '../hooks/useAuth';
+import { AuthProvider } from '../contexts/AuthContext';
+import { AuthService } from '../services/AuthService';
+
+// Mock do AuthService
+jest.mock('../services/AuthService');
+
+describe('useAuth hook', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('deve iniciar com estado não autenticado', () => {
+    const wrapper = ({ children }) => <AuthProvider>{children}</AuthProvider>;
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    
+    expect(result.current.state.isAuthenticated).toBe(false);
+    expect(result.current.state.user).toBeNull();
+    expect(result.current.state.isLoading).toBe(false);
+    expect(result.current.state.error).toBeNull();
+  });
+  
+  it('deve autenticar o usuário corretamente', async () => {
+    const mockUser = { id: '123', name: 'Test User', email: 'test@example.com' };
+    AuthService.prototype.login = jest.fn().mockResolvedValue(mockUser);
+    
+    const wrapper = ({ children }) => <AuthProvider>{children}</AuthProvider>;
+    const { result, waitForNextUpdate } = renderHook(() => useAuth(), { wrapper });
+    
+    act(() => {
+      result.current.login('test@example.com', 'password123');
+    });
+    
+    expect(result.current.state.isLoading).toBe(true);
+    
+    await waitForNextUpdate();
+    
+    expect(result.current.state.isLoading).toBe(false);
+    expect(result.current.state.isAuthenticated).toBe(true);
+    expect(result.current.state.user).toEqual(mockUser);
+    expect(result.current.state.error).toBeNull();
+  });
+  
+  it('deve lidar com erros de autenticação', async () => {
+    const errorMessage = 'Credenciais inválidas';
+    AuthService.prototype.login = jest.fn().mockRejectedValue(new Error(errorMessage));
+    
+    const wrapper = ({ children }) => <AuthProvider>{children}</AuthProvider>;
+    const { result, waitForNextUpdate } = renderHook(() => useAuth(), { wrapper });
+    
+    act(() => {
+      result.current.login('test@example.com', 'wrongpassword');
+    });
+    
+    expect(result.current.state.isLoading).toBe(true);
+    
+    await waitForNextUpdate();
+    
+    expect(result.current.state.isLoading).toBe(false);
+    expect(result.current.state.isAuthenticated).toBe(false);
+    expect(result.current.state.user).toBeNull();
+    expect(result.current.state.error).toBe(errorMessage);
+  });
+});
+\end{lstlisting}
+
+\subsection{Testes de Componentes}
+Testes de componentes utilizando React Native Testing Library:
+
+\begin{lstlisting}[language=typescript, caption=Exemplo de Teste de Componente]
+// Teste do componente JobCard
+import React from 'react';
+import { render, fireEvent } from '@testing-library/react-native';
+import JobCard from '../components/job/JobCard';
+import { ThemeProvider } from '../contexts/ThemeContext';
+
+const mockJob = {
+  id: '1',
+  title: 'Desenvolvedor Frontend React',
+  company: 'TechCorp',
+  companyLogo: { uri: 'https://example.com/logo.png' },
+  level: 'Pleno',
+  location: 'Remoto',
+  salary: 'R$ 8.000,00',
+  posted: '3 dias atrás',
+  description: 'Vaga para desenvolvedor React com experiência em aplicações web modernas.',
+  technologies: ['React', 'JavaScript', 'TypeScript', 'CSS'],
+  responsibilities: ['Desenvolver interfaces', 'Manter código'],
+  requirements: ['3+ anos de experiência', 'Conhecimento em React'],
+  benefits: ['Plano de saúde', 'Horário flexível'],
+  applicants: 25,
+  saved: false
+};
+
+const mockTheme = {
+  card: '#FFFFFF',
+  text: '#333333',
+  textSecondary: '#666666',
+  textDetail: '#555555',
+  border: '#E0E0E0',
+  detailsContainer: '#F5F5F5'
+};
+
+describe('JobCard Component', () => {
+  it('deve renderizar corretamente as informações da vaga', () => {
+    const onPress = jest.fn();
+    const toggleSaved = jest.fn();
+    
+    const { getByText } = render(
+      <ThemeProvider>
+        <JobCard 
+          job={mockJob} 
+          onPress={onPress} 
+          theme={mockTheme}
+          toggleSaved={toggleSaved} 
+        />
+      </ThemeProvider>
+    );
+    
+    expect(getByText(mockJob.title)).toBeTruthy();
+    expect(getByText(mockJob.company)).toBeTruthy();
+    expect(getByText(mockJob.level)).toBeTruthy();
+    expect(getByText(mockJob.location)).toBeTruthy();
+    expect(getByText(mockJob.salary)).toBeTruthy();
+    expect(getByText(`Publicada ${mockJob.posted}`)).toBeTruthy();
+    expect(getByText(`${mockJob.applicants} candidatos`)).toBeTruthy();
+  });
+  
+  it('deve chamar onPress quando o card for pressionado', () => {
+    const onPress = jest.fn();
+    const toggleSaved = jest.fn();
+    
+    const { getByText } = render(
+      <ThemeProvider>
+        <JobCard 
+          job={mockJob} 
+          onPress={onPress} 
+          theme={mockTheme}
+          toggleSaved={toggleSaved} 
+        />
+      </ThemeProvider>
+    );
+    
+    fireEvent.press(getByText(mockJob.title));
+    expect(onPress).toHaveBeenCalledWith(mockJob);
+  });
+  
+  it('deve chamar toggleSaved quando o botão de favorito for pressionado', () => {
+    const onPress = jest.fn();
+    const toggleSaved = jest.fn();
+    
+    const { getByText } = render(
+      <ThemeProvider>
+        <JobCard 
+          job={mockJob} 
+          onPress={onPress} 
+          theme={mockTheme}
+          toggleSaved={toggleSaved} 
+        />
+      </ThemeProvider>
+    );
+    
+    fireEvent.press(getByText('☆')); // Botão de favorito não marcado
+    expect(toggleSaved).toHaveBeenCalledWith(mockJob.id);
+  });
+});
+\end{lstlisting}
+
+\subsection{Testes E2E}
+Testes end-to-end usando Detox:
+
+\begin{lstlisting}[language=javascript, caption=Exemplo de Teste E2E]
+// Fluxo de login e busca de vagas
+describe('Fluxo de Login e Busca de Vagas', () => {
+  beforeAll(async () => {
+    await device.launchApp();
+  });
+
+  beforeEach(async () => {
+    await device.reloadApp();
+  });
+
+  it('deve permitir login e busca de vagas', async () => {
+    // Navegação para tela de login
+    await element(by.text('Entrar')).tap();
+    
+    // Preenchimento do formulário de login
+    await element(by.id('email-input')).typeText('user@example.com');
+    await element(by.id('password-input')).typeText('password123');
+    await element(by.id('login-button')).tap();
+    
+    // Verificação de login bem-sucedido (tela de vagas)
+    await expect(element(by.text('Vagas de TI'))).toBeVisible();
+    
+    // Busca por vagas
+    await element(by.id('search-input')).typeText('React');
+    await element(by.id('search-button')).tap();
+    
+    // Verificação de resultados de busca
+    await expect(element(by.text('Desenvolvedor React'))).toBeVisible();
+    
+    // Filtragem por nível
+    await element(by.id('filter-button')).tap();
+    await element(by.text('Pleno')).tap();
+    await element(by.text('Aplicar')).tap();
+    
+    // Verificação de resultados filtrados
+    await expect(element(by.text('Pleno'))).toBeVisible();
+    
+    // Acesso a detalhes da vaga
+    await element(by.text('Desenvolvedor React')).tap();
+    
+    // Verificação da tela de detalhes
+    await expect(element(by.text('Candidatar-se'))).toBeVisible();
+  });
+});
+\end{lstlisting}
+
+\section{Análise Estática de Código}
+
+\subsection{ESLint e Prettier}
+Configuração de linting e formatação para garantir qualidade de código:
+
+\begin{lstlisting}[language=javascript, caption=Configuração ESLint]
+// .eslintrc.js
+module.exports = {
+  root: true,
+  extends: [
+    '@react-native-community',
+    'eslint:recommended',
+    'plugin:react/recommended',
+    'plugin:react-hooks/recommended',
+    'plugin:@typescript-eslint/recommended',
+    'prettier'
+  ],
+  parser: '@typescript-eslint/parser',
+  plugins: ['react', 'react-hooks', '@typescript-eslint', 'prettier'],
+  overrides: [
+    {
+      files: ['*.ts', '*.tsx'],
+      rules: {
+        '@typescript-eslint/no-shadow': ['error'],
+        'no-shadow': 'off',
+        'no-undef': 'off',
+      },
+    },
+  ],
+  rules: {
+    'react/display-name': 'off',
+    'react/prop-types': 'off',
+    'react-hooks/rules-of-hooks': 'error',
+    'react-hooks/exhaustive-deps': 'warn',
+    'prettier/prettier': 'error',
+    'no-console': ['warn', { allow: ['warn', 'error'] }],
+    'no-unused-vars': 'off',
+    '@typescript-eslint/no-unused-vars': ['error'],
+    '@typescript-eslint/explicit-function-return-type': 'off',
+    '@typescript-eslint/explicit-module-boundary-types': 'off',
+    '@typescript-eslint/no-explicit-any': 'warn',
+  },
+};
+\end{lstlisting}
+
+\begin{lstlisting}[language=javascript, caption=Configuração Prettier]
+// .prettierrc
+{
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": true,
+  "trailingComma": "es5",
+  "bracketSpacing": true,
+  "jsxBracketSameLine": false,
+  "arrowParens": "avoid",
+  "endOfLine": "lf"
+}
+\end{lstlisting}
+
+\subsection{TypeScript}
+Configuração do TypeScript para tipagem estrita:
+
+\begin{lstlisting}[language=javascript, caption=Configuração TypeScript]
+// tsconfig.json
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "commonjs",
+    "lib": ["es2019"],
+    "allowJs": true,
+    "jsx": "react-native",
+    "noEmit": true,
+    "isolatedModules": true,
+    "strict": true,
+    "moduleResolution": "node",
+    "baseUrl": "./",
+    "paths": {
+      "*": ["src/*"]
+    },
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "skipLibCheck": false,
+    "resolveJsonModule": true
+  },
+  "exclude": [
+    "node_modules",
+    "babel.config.js",
+    "metro.config.js",
+    "jest.config.js"
+  ]
+}
+\end{lstlisting}
+
+\section{CI/CD}
+
+\subsection{GitHub Actions}
+Fluxo de CI/CD usando GitHub Actions:
+
+\begin{lstlisting}[language=yaml, caption=GitHub Actions Workflow]
+# .github/workflows/ci.yml
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    name: Tests and Linting
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '16'
+          cache: 'yarn'
+          
+      - name: Install Dependencies
+        run: yarn install --frozen-lockfile
+        
+      - name: Lint
+        run: yarn lint
+        
+      - name: Type Check
+        run: yarn tsc
+        
+      - name: Run Tests
+        run: yarn test --coverage
+        
+      - name: Upload Coverage
+        uses: codecov/codecov-action@v2
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          
+  build-android:
+    name: Build Android App
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '16'
+          cache: 'yarn'
+          
+      - name: Install Dependencies
+        run: yarn install --frozen-lockfile
+        
+      - name: Setup EAS
+        run: npm install -g eas-cli
+        
+      - name: Build Android App
+        run: eas build --platform android --non-interactive
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          
+  build-ios:
+    name: Build iOS App
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v2
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '16'
+          cache: 'yarn'
+          
+      - name: Install Dependencies
+        run: yarn install --frozen-lockfile
+        
+      - name: Setup EAS
+        run: npm install -g eas-cli
+        
+      - name: Build iOS App
+        run: eas build --platform ios --non-interactive
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+\end{lstlisting}
+
+\chapter{Considerações de Produção}
+
+\section{Performance}
+
+\subsection{Otimização de Performance}
+Estratégias adotadas para garantir a performance do aplicativo:
+
+\begin{itemize}
+    \item \textbf{Memoização:} Uso de useMemo e React.memo para evitar renderizações desnecessárias
+    \item \textbf{Virtualização:} FlatList e VirtualizedList para listas longas
+    \item \textbf{Lazy Loading:} Carregamento sob demanda de conteúdo e imagens
+    \item \textbf{Otimização de Imagens:} Uso de imagens otimizadas e carregamento progressivo
+    \item \textbf{Code Splitting:} Divisão do código para melhor carregamento inicial
+    \item \textbf{Debounce/Throttle:} Controle de eventos frequentes como scroll e input
+    \item \textbf{Redução de Re-renders:} Estruturação de componentes para minimizar atualizações
+\end{itemize}
+
+\begin{lstlisting}[language=typescript, caption=Exemplo de Otimização]
+// Uso de memoização e otimização de renderização
+import React, { useMemo, useCallback } from 'react';
+import { FlatList } from 'react-native';
+
+const JobsList: React.FC<JobsListProps> = ({ jobs, onJobPress }) => {
+  // Memoização da função de renderização de item
+  const renderItem = useCallback(({ item }) => (
+    <JobCard 
+      job={item} 
+      onPress={onJobPress}
+    />
+  ), [onJobPress]);
+  
+  // Memoização da função de extração de chave
+  const keyExtractor = useCallback((item: Job) => item.id.toString(), []);
+  
+  // Otimização para evitar recriação do array quando não há mudanças
+  const sortedJobs = useMemo(() => {
+    return [...jobs].sort((a, b) => new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime());
+  }, [jobs]);
+  
+  return (
+    <FlatList
+      data={sortedJobs}
+      renderItem={renderItem}
+      keyExtractor={keyExtractor}
+      initialNumToRender={10}
+      maxToRenderPerBatch={10}
+      windowSize={5}
+      removeClippedSubviews={true}
+      getItemLayout={(data, index) => ({
+        length: 150, // altura aproximada do item
+        offset: 150 * index,
+        index,
+      })}
+    />
+  );
+};
+
+// Evitar re-renderizações desnecessárias
+export default React.memo(JobsList);
+\end{lstlisting}
+
+\section{Monitoramento e Analytics}
+
+\subsection{Monitoramento de Erros}
+O VagasTI utiliza o Sentry para monitoramento de erros:
+
+\begin{lstlisting}[language=typescript, caption=Configuração do Sentry]
+// Inicialização do Sentry
+import * as Sentry from '@sentry/react-native';
+
+Sentry.init({
+  dsn: Config.SENTRY_DSN,
+  environment: __DEV__ ? 'development' : 'production',
+  tracesSampleRate: 0.2,
+  enableAutoSessionTracking: true,
+  sessionTrackingIntervalMillis: 30000,
+  attachStacktrace: true,
+  autoSessionTracking: true,
+});
+
+// Wrapper para componente de erro
+export const withErrorBoundary = (Component) => {
+  return Sentry.withErrorBoundary(Component, {
+    fallback: ({ error }) => (
+      <ErrorFallbackComponent error={error} />
+    ),
+  });
+};
+
+// Hook para reportar erros
+export const useErrorReporting = () => {
+  const reportError = useCallback((error, context = {}) => {
+    Sentry.captureException(error, {
+      extra: context,
+    });
+  }, []);
+  
+  return { reportError };
+};
+\end{lstlisting}
+
+\subsection{Analytics}
+Implementação de analytics para acompanhamento de uso:
+
+\begin{lstlisting}[language=typescript, caption=Implementação de Analytics]
+// Serviço de Analytics
+export class AnalyticsService {
+  static trackScreen(screenName: string, params?: Record<string, any>) {
+    try {
+      // Firebase Analytics
+      analytics().logScreenView({
+        screen_name: screenName,
+        screen_class: screenName,
+      });
+      
+      // Amplitude
+      Amplitude.logEvent('Screen_View', {
+        screen_name: screenName,
+        ...params,
+      });
+      
+      // DataDog RUM
+      datadogRum.addAction('screen_view', {
+        name: screenName,
+        ...params
+      });
+      
+      console.log(`[Analytics] Screen tracked: ${screenName}`);
+    } catch (error) {
+      console.error('[Analytics] Error tracking screen:', error);
+    }
+  }
+  
+  static trackEvent(eventName: string, params?: Record<string, any>) {
+    try {
+      // Firebase Analytics
+      analytics().logEvent(eventName, params);
+      
+      // Amplitude
+      Amplitude.logEvent(eventName, params);
+      
+      // DataDog RUM
+      datadogRum.addAction(eventName, params);
+      
+      console.log(`[Analytics] Event tracked: ${eventName}`, params);
+    } catch (error) {
+      console.error('[Analytics] Error tracking event:', error);
+    }
+  }
+  
+  static setUserProperties(properties: Record<string, any>) {
+    try {
+      // Firebase Analytics
+      Object.entries(properties).forEach(([key, value]) => {
+        analytics().setUserProperty(key, value?.toString());
+      });
+      
+      // Amplitude
+      Amplitude.setUserProperties(properties);
+      
+      console.log('[Analytics] User properties set:', properties);
+    } catch (error) {
+      console.error('[Analytics] Error setting user properties:', error);
+    }
+  }
+  
+  static setUserId(userId: string | null) {
+    try {
+      // Firebase Analytics
+      analytics().setUserId(userId);
+      
+      // Amplitude
+      if (userId) {
+        Amplitude.setUserId(userId);
+      } else {
+        Amplitude.clearUserProperties();
+      }
+      
+      // DataDog RUM
+      if (userId) {
+        datadogRum.setUser({
+          id: userId
+        });
+      } else {
+        datadogRum.clearUser();
+      }
+      
+      console.log(`[Analytics] User ID set: ${userId}`);
+    } catch (error) {
+      console.error('[Analytics] Error setting user ID:', error);
+    }
+  }
+}
+\end{lstlisting}
+
+\section{Segurança}
+
+\subsection{Práticas de Segurança Implementadas}
+O VagasTI implementa diversas práticas de segurança:
+
+\begin{itemize}
+    \item \textbf{Armazenamento Seguro:} Dados sensíveis armazenados com criptografia
+    \item \textbf{Comunicação HTTPS:} Toda comunicação com API via HTTPS
+    \item \textbf{Sanitização de Inputs:} Validação e sanitização de todos os inputs
+    \item \textbf{Proteção contra Injeção:} Parâmetros tratados adequadamente nas consultas
+    \item \textbf{CSRF Protection:} Tokens anti-CSRF para requisições sensíveis
+    \item \textbf{Auth Rate Limiting:} Limitação de tentativas de autenticação
+    \item \textbf{Ofuscação de Código:} Proteção do código compilado
+    \item \textbf{Certificate Pinning:} Proteção contra ataques man-in-the-middle
+\end{itemize}
+
+\begin{lstlisting}[language=typescript, caption=Implementação de Segurança]
+// Exemplo de armazenamento seguro
+import * as SecureStore from 'expo-secure-store';
+
+export class SecureStorage {
+  static async setItem(key: string, value: string): Promise<void> {
+    try {
+      await SecureStore.setItemAsync(key, value, {
+        keychainAccessible: SecureStore.WHEN_UNLOCKED,
+      });
+    } catch (error) {
+      console.error(`Error storing secure item ${key}:`, error);
+      throw error;
+    }
+  }
+  
+  static async getItem(key: string): Promise<string | null> {
+    try {
+      return await SecureStore.getItemAsync(key);
+    } catch (error) {
+      console.error(`Error retrieving secure item ${key}:`, error);
+      throw error;
+    }
+  }
+  
+  static async removeItem(key: string): Promise<void> {
+    try {
+      await SecureStore.deleteItemAsync(key);
+    } catch (error) {
+      console.error(`Error removing secure item ${key}:`, error);
+      throw error;
+    }
+  }
+}
+
+// Exemplo de Certificate Pinning
+const configurePinning = () => {
+  if (Platform.OS === 'ios') {
+    TrustKit.initWithConfiguration({
+      TSKPinnedDomains: {
+        'api.vagasti.app': {
+          TSKPublicKeyHashes: [
+            'sha256/PUBLICKEYHASH1',
+            'sha256/PUBLICKEYHASH2', // Backup
+          ],
+          TSKIncludeSubdomains: true,
+        },
+      },
+    });
+  } else {
+    // Android
+    OkHostnameVerifier.setHostnameVerifier({
+      verify: (hostname, certificate) => {
+        if (hostname === 'api.vagasti.app') {
+          return certificate.publicKey.equals(EXPECTED_PUBLIC_KEY);
+        }
+        return false;
+      },
+    });
+  }
+};
+\end{lstlisting}
+
+\subsection{Análise de Vulnerabilidades}
+O VagasTI implementa análises de segurança contínuas:
+
+\begin{itemize}
+    \item \textbf{Análise de Dependências:} Verificação de vulnerabilidades em bibliotecas
+    \item \textbf{Code Scanning:} Análise estática de código para vulnerabilidades
+    \item \textbf{Penetration Testing:} Testes periódicos de segurança
+    \item \textbf{Revisão de Código:} Revisão manual focada em segurança
+\end{itemize}
+
+\begin{lstlisting}[language=yaml, caption=Configuração de Análise de Dependências]
+# .github/workflows/security.yml
+name: Security Checks
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  schedule:
+    - cron: '0 0 * * 0'  # Weekly on Sundays
+
+jobs:
+  dependency-review:
+    name: Review Dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Dependency Review
+        uses: actions/dependency-review-action@v2
+        
+  code-scanning:
+    name: Code Scanning
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v2
+        with:
+          languages: javascript
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v2
+        
+  npm-audit:
+    name: NPM Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '16'
+      - name: Install Dependencies
+        run: npm ci
+      - name: Run NPM Audit
+        run: npm audit --production
+\end{lstlisting}
+
+\chapter{Plano de Implantação}
+
+\section{Estratégia de Lançamento}
+
+\subsection{Fases de Lançamento}
+
+O lançamento do VagasTI seguirá uma abordagem faseada:
+
+\begin{enumerate}
+    \item \textbf{Fase Alpha (Q2 2025):}
+    \begin{itemize}
+        \item Lançamento interno para equipe de desenvolvimento
+        \item Teste de funcionalidades principais
+        \item Identificação e correção de bugs críticos
+    \end{itemize}
+    
+    \item \textbf{Fase Beta Fechada (Q3 2025):}
+    \begin{itemize}
+        \item Lançamento para grupo seleto de usuários (200-300)
+        \item Coleta de feedback inicial
+        \item Implementação de melhorias baseadas no feedback
+    \end{itemize}
+    
+    \item \textbf{Fase Beta Aberta (Q3-Q4 2025):}
+    \begin{itemize}
+        \item Lançamento para até 1.000 usuários
+        \item Testes de carga e escalabilidade
+        \item Refinamento da experiência do usuário
+    \end{itemize}
+    
+    \item \textbf{Lançamento MVP (Q4 2025):}
+    \begin{itemize}
+        \item Disponibilização nas lojas de aplicativos
+        \item Implementação de estratégias de marketing
+        \item Monitoramento contínuo e melhorias incrementais
+    \end{itemize}
+    
+    \item \textbf{Expansão Gradual (Q1-Q2 2026):}
+    \begin{itemize}
+        \item Adição de novas funcionalidades
+        \item Expansão para novos mercados
+        \item Implementação de modelo de monetização
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Distribuição}
+
+O VagasTI será distribuído através dos seguintes canais:
+
+\begin{itemize}
+    \item \textbf{Google Play Store:} Para dispositivos Android
+    \item \textbf{Apple App Store:} Para dispositivos iOS
+    \item \textbf{Progressive Web App (PWA):} Para acesso via navegador
+    \item \textbf{Distribuição Enterprise:} Para empresas parceiras
+\end{itemize}
+
+\subsection{Modelo de Monetização}
+
+O plano de monetização do VagasTI inclui:
+
+\begin{enumerate}
+    \item \textbf{Modelo Freemium:}
+    \begin{itemize}
+        \item \textbf{Plano Gratuito:} Acesso a funcionalidades básicas
+        \item \textbf{Plano Premium para Candidatos:} Recursos avançados de busca, destaque de perfil, insights de candidatura
+        \item \textbf{Plano Corporativo:} Para empresas e recrutadores
+    \end{itemize}
+    
+    \item \textbf{Publicação de Vagas:}
+    \begin{itemize}
+        \item Modelo de créditos para publicação de vagas
+        \item Pacotes para múltiplas vagas com desconto
+        \item Vagas destacadas com maior visibilidade
+    \end{itemize}
+    
+    \item \textbf{Serviços de Valor Agregado:}
+    \begin{itemize}
+        \item Ferramentas de avaliação técnica
+        \item Análise de CV e sugestões de melhoria
+        \item Insights e relatórios de mercado
+    \end{itemize}
+\end{enumerate}
+
+\section{Manutenção e Suporte}
+
+\subsection{Estratégia de Atualização}
+
+O VagasTI seguirá um ciclo de desenvolvimento contínuo:
+
+\begin{itemize}
+    \item \textbf{Sprints de 2 Semanas:} Ciclos regulares de desenvolvimento
+    \item \textbf{Releases Mensais:} Atualizações planejadas com novas funcionalidades
+    \item \textbf{Hotfixes:} Correções rápidas para problemas críticos
+    \item \textbf{Grandes Atualizações:} A cada trimestre, com recursos significativos
+\end{itemize}
+
+\subsection{Suporte ao Usuário}
+
+O suporte ao usuário será oferecido através de múltiplos canais:
+
+\begin{itemize}
+    \item \textbf{Suporte In-App:} Sistema de ajuda integrado no aplicativo
+    \item \textbf{Chat Bot:} Assistente automatizado para dúvidas comuns
+    \item \textbf{Email:} Canal para suporte personalizado
+    \item \textbf{Base de Conhecimento:} Documentação online abrangente
+    \item \textbf{Comunidade:} Fórum para interação entre usuários
+    \item \textbf{Suporte Direto:} Para clientes corporativos
+\end{itemize}
+
+\section{Métricas de Sucesso}
+
+\subsection{KPIs Principais}
+
+O sucesso do VagasTI será medido através dos seguintes indicadores:
+
+\begin{itemize}
+    \item \textbf{Crescimento de Usuários:}
+    \begin{itemize}
+        \item Número de downloads
+        \item Usuários ativos mensais (MAU)
+        \item Usuários ativos diários (DAU)
+        \item Taxa de crescimento mensal
+    \end{itemize}
+    
+    \item \textbf{Engajamento:}
+    \begin{itemize}
+        \item Tempo médio na aplicação
+        \item Número de sessões por usuário
+        \item Taxa de retenção (7, 30 e 90 dias)
+        \item Número de vagas visualizadas por sessão
+    \end{itemize}
+    
+    \item \textbf{Conversão:}
+    \begin{itemize}
+        \item Taxa de candidatura por vaga visualizada
+        \item Taxa de conversão para planos pagos
+        \item Valor médio por usuário (ARPU)
+        \item Ciclo de vida do cliente (LTV)
+    \end{itemize}
+    
+    \item \textbf{Satisfação:}
+    \begin{itemize}
+        \item Net Promoter Score (NPS)
+        \item Avaliações nas lojas de aplicativos
+        \item Taxa de resolução de problemas
+        \item Feedback qualitativo
+    \end{itemize}
+\end{itemize}
+
+\chapter{Roadmap de Produto}
+
+\section{Visão de Longo Prazo}
+
+\subsection{Roadmap para 2025-2026}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/images/product-roadmap.png}
+    \caption{Roadmap de Produto VagasTI 2025-2026}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Q2 2025 (Lançamento MVP):}
+    \begin{itemize}
+        \item Funcionalidades essenciais de busca de vagas
+        \item Perfil básico de candidato
+        \item Sistema de candidatura simplificado
+        \item Funcionalidades básicas de rede
+    \end{itemize}
+    
+    \item \textbf{Q3 2025:}
+    \begin{itemize}
+        \item Integração com GitHub e LinkedIn
+        \item Sistema de mensagens entre usuários
+        \item Filtros avançados de busca
+        \item Dashboard para empresas
+    \end{itemize}
+    
+    \item \textbf{Q4 2025:}
+    \begin{itemize}
+        \item Sistema de avaliação de habilidades técnicas
+        \item Recomendações inteligentes de vagas
+        \item Análise de perfil com sugestões de melhoria
+        \item Recursos avançados para recrutadores
+    \end{itemize}
+    
+    \item \textbf{Q1 2026:}
+    \begin{itemize}
+        \item Plataforma de entrevistas virtuais
+        \item Sistema de reputação e badges
+        \item Analytics avançados para empresas
+        \item Aplicativo para desktop
+    \end{itemize}
+    
+    \item \textbf{Q2 2026:}
+    \begin{itemize}
+        \item Expansão para novas regiões
+        \item Marketplace de treinamentos
+        \item API pública para integrações
+        \item Assistente de carreira com IA
+    \end{itemize}
+\end{itemize}
+
+\section{Inovações Futuras}
+
+\subsection{Recursos Planejados}
+
+\begin{itemize}
+    \item \textbf{Matching com IA:} Algoritmos avançados para compatibilizar candidatos e vagas
+    \item \textbf{Realidade Aumentada:} Tour virtual por ambientes de trabalho
+    \item \textbf{Blockchain:} Verificação de credenciais e certificações
+    \item \textbf{Metaverso:} Feiras de emprego virtuais
+    \item \textbf{Análise Preditiva:} Previsão de tendências do mercado de trabalho
+    \item \textbf{Gêmeos Digitais:} Simulação de encaixe em times existentes
+\end{itemize}
+
+\chapter{Conclusão}
+
+\section{Resumo Executivo}
+
+O VagasTI representa uma solução inovadora para o mercado de recrutamento em tecnologia, atendendo às necessidades específicas tanto de profissionais de TI quanto de empresas contratantes. Desenvolvido com tecnologias modernas e seguindo as melhores práticas de engenharia de software, o aplicativo oferece uma experiência completa e integrada para o ecossistema de TI.
+
+O projeto combina:
+\begin{itemize}
+    \item Uma experiência de usuário intuitiva e fluida
+    \item Integração com plataformas de desenvolvimento
+    \item Funcionalidades específicas para o mercado de TI
+    \item Uma abordagem de desenvolvimento ágil e escalável
+    \item Um plano de negócios sustentável com múltiplas fontes de receita
+\end{itemize}
+
+Com o crescimento contínuo do setor de tecnologia no Brasil e a crescente demanda por soluções específicas para o recrutamento neste segmento, o VagasTI está posicionado para se tornar a plataforma de referência, conectando talentos e oportunidades de forma eficiente e inovadora.
+
+\section{Próximos Passos}
+
+Os próximos passos imediatos para o projeto incluem:
+
+\begin{enumerate}
+    \item Finalização do desenvolvimento do MVP
+    \item Testes internos e refinamento de funcionalidades
+    \item Preparação da infraestrutura para o lançamento beta
+    \item Recrutamento de usuários para fase de testes
+    \item Coleta e implementação de feedback inicial
+    \item Finalização da estratégia de marketing para lançamento
+\end{enumerate}
+
+O VagasTI está no caminho para revolucionar a forma como profissionais de tecnologia encontram oportunidades e como empresas identificam talentos, tornando o processo mais eficiente, transparente e adaptado às particularidades do mercado de TI brasileiro.
+
+\appendix
+
+\chapter{Glossário}
+
+\begin{description}
+    \item[API (Application Programming Interface)] Interface que permite a comunicação entre diferentes softwares.
+    \item[ATS (Applicant Tracking System)] Sistema de rastreamento de candidatos usado por recrutadores.
+    \item[CI/CD (Continuous Integration/Continuous Deployment)] Práticas de integração e entrega contínua de software.
+    \item[CLT] Consolidação das Leis do Trabalho, regime de contratação formal no Brasil.
+    \item[DevOps] Conjunto de práticas que combina desenvolvimento de software e operações de TI.
+    \item[JWT (JSON Web Token)] Método para transferência segura de informações entre partes.
+    \item[KPI (Key Performance Indicator)] Indicador-chave de desempenho para medir sucesso.
+    \item[MAU (Monthly Active Users)] Usuários ativos mensais.
+    \item[MVP (Minimum Viable Product)] Produto mínimo viável com recursos essenciais.
+    \item[NPS (Net Promoter Score)] Métrica de satisfação e lealdade do cliente.
+    \item[ORM (Object-Relational Mapping)] Técnica para converter dados entre sistemas incompatíveis.
+    \item[PJ] Pessoa Jurídica, modalidade de contratação no Brasil.
+    \item[PWA (Progressive Web App)] Aplicativo web que funciona como aplicativo nativo.
+    \item[SDK (Software Development Kit)] Conjunto de ferramentas para desenvolvimento.
+    \item[UI (User Interface)] Interface do usuário, elementos visuais da aplicação.
+    \item[UX (User Experience)] Experiência do usuário, como o usuário interage com a aplicação.
+\end{description}
+
+\chapter{Referências}
+
+\begin{thebibliography}{99}
+    \bibitem{rnDocs} 
+    React Native Documentation, \url{https://reactnative.dev/docs/getting-started}, Acessado em: Abril 2025.
+    
+    \bibitem{tsDocs} 
+    TypeScript Documentation, \url{https://www.typescriptlang.org/docs/}, Acessado em: Abril 2025.
+    
+    \bibitem{expoDocs} 
+    Expo Documentation, \url{https://docs.expo.dev/}, Acessado em: Abril 2025.
+    
+    \bibitem{rnNavigation} 
+    React Navigation Documentation, \url{https://reactnavigation.org/docs/getting-started}, Acessado em: Abril 2025.
+    
+    \bibitem{cleanArch} 
+    Martin, R. C., \textit{Clean Architecture: A Craftsman's Guide to Software Structure and Design}, Prentice Hall, 2017.
+    
+    \bibitem{brasscom} 
+    Brasscom, \textit{Relatório Setorial de TIC 2024}, Associação Brasileira das Empresas de Tecnologia da Informação e Comunicação, 2024.
+    
+    \bibitem{uxPatterns} 
+    Tidwell, J., \textit{Designing Interfaces: Patterns for Effective Interaction Design}, O'Reilly Media, 2020.
+    
+    \bibitem{restAPIs} 
+    Masse, M., \textit{REST API Design Rulebook}, O'Reilly Media, 2011.
+    
+    \bibitem{securityMobile} 
+    Six, J., \textit{Application Security for the Android Platform}, O'Reilly Media, 2019.
+    
+    \bibitem{cleanCode} 
+    Martin, R. C., \textit{Clean Code: A Handbook of Agile Software Craftsmanship}, Prentice Hall, 2008.
+\end{thebibliography}
+
+\end{document}
